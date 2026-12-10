@@ -55,9 +55,8 @@ public class DocumentService {
         }
 
         String objectKey = minioStorageService.uploadFile(file, organisationId, dossierId);
-        String originalName = StringUtils.hasText(file.getOriginalFilename())
-                ? file.getOriginalFilename()
-                : "document";
+        String originalName = minioStorageService.sanitizeFilename(
+                StringUtils.hasText(file.getOriginalFilename()) ? file.getOriginalFilename() : "document");
 
         DocumentEntity entity = new DocumentEntity();
         entity.setOrganisationId(organisationId);
@@ -75,7 +74,7 @@ public class DocumentService {
         entity.setActif(true);
 
         DocumentEntity saved = documentRepository.save(entity);
-        log.info("Document enregistré: {} ({})", saved.getId(), saved.getNomOriginal());
+        log.info("Document enregistré: id={}", saved.getId());
         return documentMapper.toDto(saved);
     }
 

@@ -8,6 +8,29 @@ import type {
   UsagerUpdateRequest,
 } from '@/types/usager'
 
+export function useUsagerAnonymisation(id: string, enabled = true) {
+  return useQuery({
+    queryKey: ['usager-anonymisation', id],
+    queryFn: async () => {
+      const response = await usagerService.getAnonymisation(id)
+      return response.data.data
+    },
+    enabled: Boolean(id) && enabled,
+  })
+}
+
+export function useAnonymiserUsager(id: string) {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: (motif: string) => usagerService.anonymiser(id, { motif }),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: ['usagers'] })
+      void queryClient.invalidateQueries({ queryKey: ['usager', id] })
+      void queryClient.invalidateQueries({ queryKey: ['usager-anonymisation', id] })
+    },
+  })
+}
+
 export function useUsagers(params: UsagerListParams) {
   return useQuery({
     queryKey: ['usagers', params],
@@ -72,6 +95,16 @@ export function useSearchUsagers(query: string) {
   })
 }
 
+function hasDoublonCriteria(params: DoublonParams | null): boolean {
+  if (!params) return false
+  const hasExact =
+    Boolean(params.nom?.trim()) &&
+    Boolean(params.dateNaissance?.trim()) &&
+    Boolean(params.nationalite?.trim())
+  const hasDocument = Boolean(params.numeroDocument?.trim())
+  return hasExact || hasDocument
+}
+
 export function useDoublons(params: DoublonParams | null, enabled = true) {
   return useQuery({
     queryKey: ['usagers-doublons', params],
@@ -80,8 +113,6 @@ export function useDoublons(params: DoublonParams | null, enabled = true) {
       const response = await usagerService.doublons(params)
       return response.data.data
     },
-    enabled:
-      enabled &&
-      Boolean(params?.nom && params.dateNaissance && params.nationalite),
+    enabled: enabled && hasDoublonCriteria(params),
   })
 }

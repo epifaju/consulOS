@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { documentService } from '@/services/documentService'
+import { documentVersionListSchema } from '@/types/document'
 import type { DocumentListParams, DocumentUploadParams, StatutControleUpdate } from '@/types/document'
 
 export function useDocumentsList(params: DocumentListParams) {
@@ -29,6 +30,46 @@ function invalidateDocumentQueries(queryClient: ReturnType<typeof useQueryClient
   if (dossierId) {
     void queryClient.invalidateQueries({ queryKey: ['dossier-documents', dossierId] })
   }
+}
+
+export function useDocumentVersions(documentId: string, enabled = true) {
+  return useQuery({
+    queryKey: ['document-versions', documentId],
+    queryFn: async () => {
+      const response = await documentService.listVersions(documentId)
+      return documentVersionListSchema.parse(response.data.data)
+    },
+    enabled: Boolean(documentId) && enabled,
+  })
+}
+
+export function useDownloadDocumentVersion() {
+  return useMutation({
+    mutationFn: async ({
+      documentId,
+      versionNumber,
+    }: {
+      documentId: string
+      versionNumber: number
+    }) => {
+      const response = await documentService.getVersionDownloadUrl(documentId, versionNumber)
+      return response.data.data
+    },
+  })
+}
+
+export function useRestoreDocumentVersion(dossierId?: string) {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: ({ documentId, versionNumber }: { documentId: string; versionNumber: number }) =>
+      documentService.restoreVersion(documentId, versionNumber),
+    onSuccess: (_response, variables) => {
+      invalidateDocumentQueries(queryClient, dossierId)
+      void queryClient.invalidateQueries({
+        queryKey: ['document-versions', variables.documentId],
+      })
+    },
+  })
 }
 
 export function useUploadDocument(dossierId?: string) {

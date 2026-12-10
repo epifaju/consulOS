@@ -85,21 +85,23 @@ export function AgendaPage() {
     <div className="space-y-4">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <h1 className="text-2xl font-semibold text-primary">{t('title')}</h1>
-        <div className="flex flex-wrap items-center gap-2">
-          <Button variant="outline" size="icon" onClick={() => shiftWeek(-1)}>
-            <ChevronLeft className="h-4 w-4" />
-          </Button>
-          <span className="min-w-[180px] text-center text-sm font-medium">
-            {weekDays[0]?.toLocaleDateString()} — {dateFin?.toLocaleDateString()}
-          </span>
-          <Button variant="outline" size="icon" onClick={() => shiftWeek(1)}>
-            <ChevronRight className="h-4 w-4" />
-          </Button>
+        <div className="flex w-full flex-col gap-3">
+          <div className="grid w-full grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2">
+            <Button variant="outline" size="icon" aria-label={t('actions.prevWeek')} data-testid="rdv-week-prev" onClick={() => shiftWeek(-1)}>
+              <ChevronLeft className="h-4 w-4" />
+            </Button>
+            <span className="truncate text-center text-sm font-medium" data-testid="rdv-week-label">
+              {weekDays[0]?.toLocaleDateString()} — {dateFin?.toLocaleDateString()}
+            </span>
+            <Button variant="outline" size="icon" aria-label={t('actions.nextWeek')} data-testid="rdv-week-next" onClick={() => shiftWeek(1)}>
+              <ChevronRight className="h-4 w-4" />
+            </Button>
+          </div>
           <Select
             value={typeServiceFilter || 'ALL'}
             onValueChange={(v) => setTypeServiceFilter(v === 'ALL' ? '' : v)}
           >
-            <SelectTrigger className="w-[200px]">
+            <SelectTrigger className="w-full sm:w-[200px]" aria-label={t('filters.typeService')}>
               <SelectValue placeholder={t('filters.typeService')} />
             </SelectTrigger>
             <SelectContent>
@@ -111,7 +113,7 @@ export function AgendaPage() {
               ))}
             </SelectContent>
           </Select>
-          <Button onClick={() => setCreateOpen(true)} className="bg-primary">
+          <Button onClick={() => setCreateOpen(true)} className="bg-primary w-full sm:w-auto" data-testid="rdv-btn-new">
             <Plus className="mr-2 h-4 w-4" />
             {t('actions.new')}
           </Button>

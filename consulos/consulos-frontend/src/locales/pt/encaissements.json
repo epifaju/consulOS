@@ -70,6 +70,8 @@
   "journal": {
     "exportExcel": "Exportar Excel",
     "exportExcelPending": "A exportar...",
+    "exportCsv": "Exportar CSV",
+    "exportCsvPending": "A exportar CSV...",
     "title": "Diário de caixa",
     "mode": "Modo",
     "count": "Nº transações",

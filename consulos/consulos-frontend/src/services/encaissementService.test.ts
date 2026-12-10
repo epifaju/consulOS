@@ -50,6 +50,20 @@ describe('encaissementService', () => {
     })
   })
 
+  it('exports csv blob and defaults dateFin to dateDebut', async () => {
+    await encaissementService.exportCsv('2024-03-01')
+    await encaissementService.exportCsv('2024-03-01', '2024-03-31')
+
+    expect(get).toHaveBeenNthCalledWith(1, '/encaissements/export/csv', {
+      params: { dateDebut: '2024-03-01', dateFin: '2024-03-01' },
+      responseType: 'blob',
+    })
+    expect(get).toHaveBeenNthCalledWith(2, '/encaissements/export/csv', {
+      params: { dateDebut: '2024-03-01', dateFin: '2024-03-31' },
+      responseType: 'blob',
+    })
+  })
+
   it('loads journal de caisse for a date', async () => {
     get.mockResolvedValue({ data: { success: true, data: null } })
 

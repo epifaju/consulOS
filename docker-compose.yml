@@ -27,17 +27,22 @@ services:
       timeout: 3s
       retries: 10
 
+  # Bucket applicatif : consulos-docs (créé au démarrage backend). SSE-S3 : voir SECURITY-MVP.md.
   minio:
     image: minio/minio:RELEASE.2024-01-16T16-07-38Z
     command: server /data --console-address ":9001"
     environment:
       MINIO_ROOT_USER: minioadmin
       MINIO_ROOT_PASSWORD: minioadmin123
+      # Ne pas passer MINIO_KMS_SECRET_KEY vide (casse MinIO). Pour SSE-S3 auto, l’ajouter
+      # uniquement avec une vraie valeur : alias:<base64-32octets> — voir SECURITY-MVP.md §7.2
     ports:
       - "9000:9000"
       - "9001:9001"
     volumes:
       - minio_data:/data
+    labels:
+      consulos.minio.bucket: consulos-docs
 
   # Ports hôtes 1026/8026 : 1025/8025 souvent pris (Mailpit eConsulat, etc.)
   mailhog:

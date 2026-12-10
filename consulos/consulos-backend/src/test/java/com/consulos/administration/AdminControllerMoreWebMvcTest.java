@@ -4,11 +4,14 @@ import com.consulos.administration.dto.OrganisationDTO;
 import com.consulos.administration.dto.RoleDTO;
 import com.consulos.administration.dto.UserAdminDTO;
 import com.consulos.administration.dto.UserCreateResponseDTO;
+import com.consulos.administration.roles.AdminRoleUpdateService;
+import com.consulos.common.BusinessException;
 import com.consulos.testsupport.ConsulosWebMvcTest;
 import com.consulos.testsupport.WithConsulosUser;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 
@@ -43,6 +46,8 @@ class AdminControllerMoreWebMvcTest {
     private AdminUserService adminUserService;
     @MockBean
     private AdminRoleService adminRoleService;
+    @MockBean
+    private AdminRoleUpdateService adminRoleUpdateService;
     @MockBean
     private OrganisationService organisationService;
 
@@ -156,6 +161,75 @@ class AdminControllerMoreWebMvcTest {
                                 """))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.nom").value("Consulat"));
+    }
+
+    @Test
+    @WithConsulosUser(role = "ROLE_ADMIN")
+    void updateRole_asAdmin_returnsOk() throws Exception {
+        when(adminRoleUpdateService.update(eq(ROLE_ID), any()))
+                .thenReturn(new RoleDTO(ROLE_ID, "ROLE_AGENT", "Agent MAJ", List.of("usagers:read", "dossiers:write")));
+
+        mockMvc.perform(put("/admin/roles/{id}", ROLE_ID)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {
+                                  "libelle":"Agent MAJ",
+                                  "permissions":["usagers:read","dossiers:write"]
+                                }
+                                """))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.success").value(true))
+                .andExpect(jsonPath("$.data.id").value(ROLE_ID.toString()))
+                .andExpect(jsonPath("$.data.code").value("ROLE_AGENT"))
+                .andExpect(jsonPath("$.data.libelle").value("Agent MAJ"))
+                .andExpect(jsonPath("$.data.permissions[0]").value("usagers:read"));
+        verify(adminRoleUpdateService).update(eq(ROLE_ID), any());
+    }
+
+    @Test
+    @WithConsulosUser(role = "ROLE_SUPERVISEUR")
+    void updateRole_asSuperviseur_returnsForbidden() throws Exception {
+        mockMvc.perform(put("/admin/roles/{id}", ROLE_ID)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"permissions":["usagers:read"]}
+                                """))
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.errorCode").value("ACCESS_DENIED"));
+        verifyNoInteractions(adminRoleUpdateService);
+    }
+
+    @Test
+    @WithConsulosUser(role = "ROLE_ADMIN")
+    void updateRole_whenNotFound_returns404() throws Exception {
+        when(adminRoleUpdateService.update(eq(ROLE_ID), any()))
+                .thenThrow(new BusinessException("ROLE_NOT_FOUND", "Rôle introuvable", HttpStatus.NOT_FOUND));
+
+        mockMvc.perform(put("/admin/roles/{id}", ROLE_ID)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"permissions":["usagers:read"]}
+                                """))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.errorCode").value("ROLE_NOT_FOUND"));
+    }
+
+    @Test
+    @WithConsulosUser(role = "ROLE_ADMIN")
+    void updateRole_whenPermissionInvalid_returns400() throws Exception {
+        when(adminRoleUpdateService.update(eq(ROLE_ID), any()))
+                .thenThrow(new BusinessException(
+                        "ROLE_PERMISSION_INVALID",
+                        "Permission inconnue",
+                        HttpStatus.BAD_REQUEST));
+
+        mockMvc.perform(put("/admin/roles/{id}", ROLE_ID)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"permissions":["reseau:write"]}
+                                """))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.errorCode").value("ROLE_PERMISSION_INVALID"));
     }
 
     private static UserAdminDTO sampleUser() {

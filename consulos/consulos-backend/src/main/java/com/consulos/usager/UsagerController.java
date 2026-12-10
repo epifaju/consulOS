@@ -2,6 +2,7 @@ package com.consulos.usager;
 
 import com.consulos.common.ApiResponse;
 import com.consulos.common.PageResponse;
+import com.consulos.usager.doublon.UsagerDoublonAvanceService;
 import com.consulos.usager.dto.DossierSummaryDTO;
 import com.consulos.usager.dto.DoublonGroupDTO;
 import com.consulos.usager.dto.UsagerCreateDTO;
@@ -40,6 +41,7 @@ import java.util.UUID;
 public class UsagerController {
 
     private final UsagerService usagerService;
+    private final UsagerDoublonAvanceService usagerDoublonAvanceService;
 
     @GetMapping
     @PreAuthorize("hasAnyRole('AGENT','SUPERVISEUR','CAISSIER','ADMIN')")
@@ -89,15 +91,24 @@ public class UsagerController {
         return ApiResponse.ok(usagerService.searchQuick(q, organisationId));
     }
 
+    /**
+     * @deprecated Préférer {@code POST /usagers/doublons/search} (body JSON) pour éviter
+     * {@code numeroDocument} dans la query string / les logs d'accès. Conservé pour compatibilité ;
+     * {@code numeroDocument} reste optionnel.
+     */
+    @Deprecated
     @GetMapping("/doublons")
     @PreAuthorize("hasAnyRole('AGENT','ADMIN')")
     public ApiResponse<List<DoublonGroupDTO>> doublons(
-            @RequestParam String nom,
-            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dateNaissance,
-            @RequestParam String nationalite,
+            @RequestParam(required = false) String nom,
+            @RequestParam(required = false) String prenom,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dateNaissance,
+            @RequestParam(required = false) String nationalite,
+            @RequestParam(required = false) String numeroDocument,
             @RequestParam(required = false) UUID excludeId) {
         UUID organisationId = UsagerSecurityUtils.getOrganisationId();
-        return ApiResponse.ok(usagerService.findDoublons(nom, dateNaissance, nationalite, organisationId, excludeId));
+        return ApiResponse.ok(usagerDoublonAvanceService.detecter(
+                nom, prenom, dateNaissance, nationalite, numeroDocument, organisationId, excludeId));
     }
 
     @GetMapping("/{id}/dossiers")

@@ -21,11 +21,27 @@
   },
   "actions": {
     "new": "Nouvel usager",
+    "view": "Voir",
     "edit": "Modifier",
     "exportFichePdf": "Fiche PDF",
     "exportFichePdfPending": "Génération PDF…",
     "exportRgpd": "Exporter RGPD",
-    "exportRgpdPending": "Export en cours..."
+    "exportRgpdPending": "Export en cours...",
+    "anonymiserRgpd": "Anonymiser (RGPD)",
+    "anonymiserRgpdPending": "Anonymisation…"
+  },
+  "anonymisation": {
+    "badgeAnonymise": "Anonymisé",
+    "confirmTitle": "Anonymiser cet usager ?",
+    "confirmBody": "Cette action est irréversible. Les données personnelles seront définitivement anonymisées conformément au RGPD. L’usager ne pourra plus être modifié ni réactivé.",
+    "motifLabel": "Motif",
+    "motifHint": "Indiquez le motif légal (10 à 500 caractères).",
+    "motifInvalid": "Le motif doit contenir entre 10 et 500 caractères.",
+    "cancel": "Annuler",
+    "success": "Usager anonymisé avec succès",
+    "alreadyDone": "Cet usager a déjà été anonymisé.",
+    "immutable": "Un usager anonymisé ne peut plus être modifié.",
+    "anonymiseAt": "Anonymisé le"
   },
   "pagination": {
     "previous": "Précédent",
@@ -40,13 +56,53 @@
   },
   "doublon": {
     "title": "Doublons potentiels détectés",
-    "ignore": "Ignorer et continuer"
+    "ignore": "Ignorer et continuer",
+    "score": "Score {{score}}",
+    "motifs": {
+      "EXACT_NOM_DATE_NATIONALITE": "Nom + date de naissance + nationalité",
+      "NUMERO_DOCUMENT": "Numéro de document",
+      "PHONETIQUE": "Correspondance phonétique",
+      "FUZZY": "Similarité approximative"
+    }
   },
   "tabs": {
     "info": "Informations",
     "dossiers": "Dossiers",
     "documents": "Documents",
+    "consentements": "Consentements",
     "history": "Historique"
+  },
+  "consentements": {
+    "historyTitle": "Historique des consentements",
+    "formTitle": "Enregistrer un consentement",
+    "empty": "Aucun consentement enregistré.",
+    "readOnlyAnonymised": "Usager anonymisé : consultation seule, aucun ajout possible.",
+    "submit": "Enregistrer",
+    "submitting": "Enregistrement…",
+    "success": "Consentement enregistré",
+    "fields": {
+      "type": "Type de consentement",
+      "decision": "Décision",
+      "consentementAt": "Date du consentement",
+      "canal": "Canal",
+      "canalOptional": "Canal (optionnel)",
+      "commentaire": "Commentaire"
+    },
+    "types": {
+      "TRAITEMENT_DONNEES_PERSONNELLES": "Traitement des données personnelles",
+      "CONSERVATION_PIECES": "Conservation des pièces",
+      "CONTACT_EMAIL_SMS": "Contact e-mail / SMS"
+    },
+    "decisions": {
+      "ACCORD": "Accord",
+      "REVOCATION": "Révocation"
+    },
+    "canaux": {
+      "GUICHET": "Guichet",
+      "TELEPHONE": "Téléphone",
+      "EMAIL": "E-mail",
+      "PORTAIL": "Portail"
+    }
   },
   "documents": {
     "empty": "Aucun document lié à cet usager (directement ou via ses dossiers)."

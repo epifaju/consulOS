@@ -7,25 +7,45 @@ import redis.embedded.RedisServer;
 
 import java.io.IOException;
 
+/**
+ * Redis embarqué partagé entre contextes Spring de test (port 6370).
+ * Évite les échecs de bind Windows quand plusieurs {@code @SpringBootTest}
+ * démarrent chacun leur propre processus Redis.
+ */
 @TestConfiguration
 public class TestRedisConfig {
 
-    private RedisServer redisServer;
+    public static final int PORT = 6370;
 
-    @Bean
+    private static final Object LOCK = new Object();
+    private static RedisServer sharedServer;
+    private static int refCount;
+
+    @Bean(destroyMethod = "")
     RedisServer embeddedRedisServer() throws IOException {
-        redisServer = RedisServer.newRedisServer()
-                .port(6370)
-                .setting("requirepass redis_dev_pass")
-                .build();
-        redisServer.start();
-        return redisServer;
+        synchronized (LOCK) {
+            if (sharedServer == null || !sharedServer.isActive()) {
+                sharedServer = RedisServer.newRedisServer()
+                        .port(PORT)
+                        .setting("requirepass redis_dev_pass")
+                        .build();
+                sharedServer.start();
+            }
+            refCount++;
+            return sharedServer;
+        }
     }
 
     @PreDestroy
-    void stopRedis() throws IOException {
-        if (redisServer != null) {
-            redisServer.stop();
+    void releaseRedis() throws IOException {
+        synchronized (LOCK) {
+            refCount = Math.max(0, refCount - 1);
+            if (refCount == 0 && sharedServer != null) {
+                if (sharedServer.isActive()) {
+                    sharedServer.stop();
+                }
+                sharedServer = null;
+            }
         }
     }
 }

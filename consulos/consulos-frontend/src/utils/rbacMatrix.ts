@@ -17,6 +17,10 @@ export const RBAC_PERMISSIONS: Record<string, readonly string[]> = {
     'documents:delete',
     'rendezvous:read',
     'rendezvous:write',
+    'file:read',
+    'file:write',
+    'file:call',
+    'file:priorite',
     'encaissements:read',
     'encaissements:write',
     'encaissements:export',
@@ -42,6 +46,8 @@ export const RBAC_PERMISSIONS: Record<string, readonly string[]> = {
     'documents:read',
     'documents:write',
     'rendezvous:read',
+    'file:read',
+    'file:priorite',
     'encaissements:read',
     'encaissements:export',
     'dashboard:read',
@@ -64,6 +70,8 @@ export const RBAC_PERMISSIONS: Record<string, readonly string[]> = {
     'documents:write',
     'rendezvous:read',
     'rendezvous:write',
+    'file:read',
+    'file:call',
     'encaissements:read',
     'encaissements:write',
     'dashboard:limited',
@@ -85,6 +93,8 @@ export const RBAC_PERMISSIONS: Record<string, readonly string[]> = {
     'dossiers:read',
     'rendezvous:read',
     'rendezvous:write',
+    'file:read',
+    'file:write',
     'notifications:read',
   ],
   ROLE_ADMIN_RESEAU: [
@@ -98,6 +108,7 @@ export const RBAC_PERMISSIONS: Record<string, readonly string[]> = {
 
 export type NavPath =
   | '/'
+  | '/accueil'
   | '/usagers'
   | '/dossiers'
   | '/rendezvous'
@@ -109,6 +120,7 @@ export type NavPath =
 
 export const RBAC_NAV: Record<NavPath, readonly string[]> = {
   '/': ['ROLE_ADMIN', 'ROLE_SUPERVISEUR', 'ROLE_AGENT', 'ROLE_CAISSIER', 'ROLE_ACCUEIL', 'ROLE_ADMIN_RESEAU'],
+  '/accueil': ['ROLE_ADMIN', 'ROLE_SUPERVISEUR', 'ROLE_AGENT', 'ROLE_ACCUEIL'],
   '/usagers': ['ROLE_ADMIN', 'ROLE_SUPERVISEUR', 'ROLE_AGENT', 'ROLE_CAISSIER', 'ROLE_ACCUEIL'],
   '/dossiers': ['ROLE_ADMIN', 'ROLE_SUPERVISEUR', 'ROLE_AGENT', 'ROLE_CAISSIER', 'ROLE_ACCUEIL'],
   '/rendezvous': ['ROLE_ADMIN', 'ROLE_SUPERVISEUR', 'ROLE_AGENT', 'ROLE_ACCUEIL'],
@@ -133,3 +145,8 @@ export function permissionsFor(role: string | undefined): readonly string[] {
 export function hasPermission(role: string | undefined, permission: string): boolean {
   return permissionsFor(role).includes(permission)
 }
+
+/** Catalogue unique des permissions MVP (cases à cocher admin). */
+export const RBAC_PERMISSION_CATALOG: readonly string[] = Array.from(
+  new Set(Object.values(RBAC_PERMISSIONS).flatMap((perms) => [...perms])),
+).sort()

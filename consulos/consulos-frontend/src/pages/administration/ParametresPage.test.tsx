@@ -18,15 +18,28 @@ const mockOrg = {
   actif: true,
 } satisfies Organisation
 
-const { orgState, updateMutate, tarifsState } = vi.hoisted(() => ({
+const { orgState, updateMutate, tarifsState, authState } = vi.hoisted(() => ({
   orgState: { data: null as Organisation | null },
   updateMutate: vi.fn(),
   tarifsState: { data: [] as Tarif[], isLoading: false },
+  authState: { user: { role: 'ROLE_ADMIN' } as { role: string } | null },
+}))
+
+vi.mock('@/stores/authStore', () => ({
+  useAuthStore: (selector: (state: typeof authState) => unknown) => selector(authState),
 }))
 
 vi.mock('@/hooks/useAdmin', () => ({
   useOrganisation: () => orgState,
   useUpdateOrganisation: () => ({ mutate: updateMutate, isPending: false }),
+}))
+
+vi.mock('@/components/admin/ConservationDocumentairePanel', () => ({
+  ConservationDocumentairePanel: () => <div>Conservation panel stub</div>,
+}))
+
+vi.mock('@/components/admin/AuditRetentionPanel', () => ({
+  AuditRetentionPanel: () => <div>Audit retention panel stub</div>,
 }))
 
 vi.mock('@/hooks/useEncaissements', () => ({
@@ -78,6 +91,7 @@ function renderPage() {
 
 describe('ParametresPage', () => {
   beforeEach(() => {
+    authState.user = { role: 'ROLE_ADMIN' }
     orgState.data = mockOrg
     updateMutate.mockReset()
     tarifsState.data = [
@@ -123,5 +137,14 @@ describe('ParametresPage', () => {
 
     await user.click(screen.getByRole('tab', { name: /Tarifs/i }))
     expect(await screen.findByText(/Passeport — 86 EUR/)).toBeInTheDocument()
+  })
+
+  it('shows conservation and audit retention tabs for ADMIN', async () => {
+    const user = userEvent.setup()
+    renderPage()
+    await user.click(screen.getByRole('tab', { name: /Conservation/i }))
+    expect(await screen.findByText(/Conservation panel stub/i)).toBeInTheDocument()
+    await user.click(screen.getByRole('tab', { name: /Rétention audit/i }))
+    expect(await screen.findByText(/Audit retention panel stub/i)).toBeInTheDocument()
   })
 })

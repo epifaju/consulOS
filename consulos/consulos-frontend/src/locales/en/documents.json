@@ -72,5 +72,20 @@
     "ocrPrefillCreate": "Pre-fill new user",
     "ocrPrefillEdit": "Pre-fill user form",
     "ocrConfidence": "Suggestion confidence: {{value}}%"
+  },
+  "versions": {
+    "title": "Version history",
+    "empty": "No archived versions",
+    "versionLabel": "Version {{version}}",
+    "current": "Current",
+    "download": "Download",
+    "restore": "Restore",
+    "restoreConfirm": "Restore version {{version}}? The current version will be archived.",
+    "restored": "Version restored",
+    "error": {
+      "list": "Unable to load version history",
+      "download": "Unable to download this version",
+      "restore": "Unable to restore this version"
+    }
   }
 }

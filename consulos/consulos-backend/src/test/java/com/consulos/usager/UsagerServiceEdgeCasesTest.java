@@ -203,6 +203,7 @@ class UsagerServiceEdgeCasesTest {
 
         assertThat(groups).hasSize(1);
         assertThat(groups.getFirst().similaires()).containsExactly(summaryDTO);
-        assertThat(groups.getFirst().motif()).contains("même nom");
+        assertThat(groups.getFirst().motif()).isEqualTo("EXACT_NOM_DATE_NATIONALITE");
+        assertThat(groups.getFirst().score()).isEqualTo(1.0);
     }
 }

@@ -5,6 +5,8 @@ import type {
   DoublonParams,
   PageResponse,
   UsagerActivityItem,
+  UsagerAnonymisation,
+  UsagerAnonymiserRequest,
   UsagerCreateRequest,
   UsagerCreateResponse,
   UsagerDetail,
@@ -30,11 +32,25 @@ export const usagerService = {
 
   delete: (id: string) => apiClient.delete(`/usagers/${id}`),
 
+  anonymiser: (id: string, dto: UsagerAnonymiserRequest) =>
+    apiClient.post<ApiResponse<UsagerAnonymisation>>(`/usagers/${id}/anonymiser`, dto),
+
+  getAnonymisation: (id: string) =>
+    apiClient.get<ApiResponse<UsagerAnonymisation>>(`/usagers/${id}/anonymisation`),
+
   search: (q: string) =>
     apiClient.get<ApiResponse<UsagerSummary[]>>('/usagers/search', { params: { q } }),
 
+  /** POST body JSON — ne pas passer numeroDocument en query string. */
   doublons: (params: DoublonParams) =>
-    apiClient.get<ApiResponse<DoublonGroup[]>>('/usagers/doublons', { params }),
+    apiClient.post<ApiResponse<DoublonGroup[]>>('/usagers/doublons/search', {
+      nom: params.nom,
+      prenom: params.prenom,
+      dateNaissance: params.dateNaissance,
+      nationalite: params.nationalite,
+      numeroDocument: params.numeroDocument,
+      excludeId: params.excludeId,
+    }),
 
   exportRgpd: (id: string) =>
     apiClient.get<Blob>(`/usagers/${id}/export-rgpd`, { responseType: 'blob' }),

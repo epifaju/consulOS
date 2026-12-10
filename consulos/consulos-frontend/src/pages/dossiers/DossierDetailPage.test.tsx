@@ -75,6 +75,14 @@ vi.mock('@/components/documents/DocumentList', () => ({
   DocumentList: () => <div>Document list stub</div>,
 }))
 
+vi.mock('@/components/dossiers/PartnersPanel', () => ({
+  PartnersPanel: () => <div>Partners panel stub</div>,
+}))
+
+vi.mock('@/components/dossiers/AiAssistPanel', () => ({
+  AiAssistPanel: () => <div>AI assist panel stub</div>,
+}))
+
 function renderPage() {
   const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } })
   return render(
@@ -122,6 +130,8 @@ describe('DossierDetailPage', () => {
       '/usagers/u1',
     )
     expect(screen.getByText(/Assign agent panel/i)).toBeInTheDocument()
+    expect(screen.getByText(/Partners panel stub/i)).toBeInTheDocument()
+    expect(screen.getByText(/AI assist panel stub/i)).toBeInTheDocument()
 
     await user.click(screen.getByRole('button', { name: /Mettre en revue/i }))
     expect(transitionMutate).toHaveBeenCalledWith({ statut: 'EN_REVUE' })

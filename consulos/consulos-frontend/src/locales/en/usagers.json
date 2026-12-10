@@ -21,11 +21,27 @@
   },
   "actions": {
     "new": "New user",
+    "view": "View",
     "edit": "Edit",
     "exportFichePdf": "PDF profile",
     "exportFichePdfPending": "Generating PDF…",
     "exportRgpd": "Export GDPR data",
-    "exportRgpdPending": "Exporting..."
+    "exportRgpdPending": "Exporting...",
+    "anonymiserRgpd": "Anonymise (GDPR)",
+    "anonymiserRgpdPending": "Anonymising…"
+  },
+  "anonymisation": {
+    "badgeAnonymise": "Anonymised",
+    "confirmTitle": "Anonymise this user?",
+    "confirmBody": "This action is irreversible. Personal data will be permanently anonymised under GDPR. The user can no longer be edited or reactivated.",
+    "motifLabel": "Reason",
+    "motifHint": "Enter the legal reason (10 to 500 characters).",
+    "motifInvalid": "The reason must be between 10 and 500 characters.",
+    "cancel": "Cancel",
+    "success": "User anonymised successfully",
+    "alreadyDone": "This user has already been anonymised.",
+    "immutable": "An anonymised user can no longer be modified.",
+    "anonymiseAt": "Anonymised on"
   },
   "pagination": {
     "previous": "Previous",
@@ -40,13 +56,53 @@
   },
   "doublon": {
     "title": "Potential duplicates detected",
-    "ignore": "Ignore and continue"
+    "ignore": "Ignore and continue",
+    "score": "Score {{score}}",
+    "motifs": {
+      "EXACT_NOM_DATE_NATIONALITE": "Name + date of birth + nationality",
+      "NUMERO_DOCUMENT": "Document number",
+      "PHONETIQUE": "Phonetic match",
+      "FUZZY": "Approximate similarity"
+    }
   },
   "tabs": {
     "info": "Information",
     "dossiers": "Cases",
     "documents": "Documents",
+    "consentements": "Consents",
     "history": "History"
+  },
+  "consentements": {
+    "historyTitle": "Consent history",
+    "formTitle": "Record a consent",
+    "empty": "No consent recorded.",
+    "readOnlyAnonymised": "Anonymised citizen: read-only, no new consent can be added.",
+    "submit": "Save",
+    "submitting": "Saving…",
+    "success": "Consent saved",
+    "fields": {
+      "type": "Consent type",
+      "decision": "Decision",
+      "consentementAt": "Consent date",
+      "canal": "Channel",
+      "canalOptional": "Channel (optional)",
+      "commentaire": "Comment"
+    },
+    "types": {
+      "TRAITEMENT_DONNEES_PERSONNELLES": "Personal data processing",
+      "CONSERVATION_PIECES": "Document retention",
+      "CONTACT_EMAIL_SMS": "Email / SMS contact"
+    },
+    "decisions": {
+      "ACCORD": "Granted",
+      "REVOCATION": "Revoked"
+    },
+    "canaux": {
+      "GUICHET": "Counter",
+      "TELEPHONE": "Phone",
+      "EMAIL": "Email",
+      "PORTAIL": "Portal"
+    }
   },
   "documents": {
     "empty": "No documents linked to this citizen (directly or via their cases)."

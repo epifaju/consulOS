@@ -2,6 +2,7 @@ package com.consulos.usager;
 
 import com.consulos.testsupport.ConsulosWebMvcTest;
 import com.consulos.testsupport.WithConsulosUser;
+import com.consulos.usager.doublon.UsagerDoublonAvanceService;
 import com.consulos.usager.dto.DossierSummaryDTO;
 import com.consulos.usager.dto.DoublonGroupDTO;
 import com.consulos.usager.dto.UsagerCreateResponseDTO;
@@ -42,6 +43,9 @@ class UsagerControllerMoreWebMvcTest {
 
     @MockBean
     private UsagerService usagerService;
+
+    @MockBean
+    private UsagerDoublonAvanceService usagerDoublonAvanceService;
 
     @Test
     @WithConsulosUser(role = "ROLE_AGENT")
@@ -99,10 +103,12 @@ class UsagerControllerMoreWebMvcTest {
     @Test
     @WithConsulosUser(role = "ROLE_AGENT")
     void doublons_asAgent_returnsOk() throws Exception {
-        when(usagerService.findDoublons(
+        when(usagerDoublonAvanceService.detecter(
                 eq("Camara"),
+                isNull(),
                 eq(LocalDate.of(1990, 1, 1)),
                 eq("GNB"),
+                isNull(),
                 any(UUID.class),
                 isNull()
         )).thenReturn(List.<DoublonGroupDTO>of());

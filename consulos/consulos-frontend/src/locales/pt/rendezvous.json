@@ -7,6 +7,8 @@
   },
   "actions": {
     "new": "Nova marcação",
+    "prevWeek": "Semana anterior",
+    "nextWeek": "Semana seguinte",
     "addSlot": "Adicionar marcação",
     "present": "Presente",
     "absent": "Ausente",

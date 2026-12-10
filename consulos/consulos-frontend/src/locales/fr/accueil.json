@@ -1,0 +1,69 @@
+{
+  "title": "Accueil",
+  "subtitle": "Guichet et file d'attente du jour",
+  "openFile": "Ouvrir la file d'attente",
+  "file": {
+    "title": "File d'attente",
+    "empty": "Aucun ticket pour cette sélection.",
+    "loading": "Chargement de la file…",
+    "error": "Impossible de charger la file d'attente.",
+    "filters": {
+      "statut": "Statut",
+      "all": "Tous les statuts"
+    },
+    "columns": {
+      "numero": "N°",
+      "nom": "Nom affiché",
+      "typeService": "Type de service",
+      "motif": "Type de service",
+      "statut": "Statut",
+      "priorite": "Priorité",
+      "guichet": "Guichet",
+      "actions": "Actions"
+    }
+  },
+  "statuts": {
+    "EN_ATTENTE": "En attente",
+    "APPELE": "Appelé",
+    "EN_SERVICE": "En service",
+    "TERMINE": "Terminé",
+    "ANNULE": "Annulé",
+    "NO_SHOW": "Absent"
+  },
+  "priorites": {
+    "NORMALE": "Normale",
+    "HAUTE": "Haute",
+    "URGENTE": "Urgente"
+  },
+  "actions": {
+    "create": "Nouveau ticket",
+    "appeler": "Appeler",
+    "prendre": "Prendre",
+    "terminer": "Terminer",
+    "annuler": "Annuler",
+    "noShow": "No-show",
+    "priorite": "Priorité"
+  },
+  "create": {
+    "title": "Créer un ticket",
+    "typeService": "Type de service",
+    "motif": "Type de service",
+    "nomAffiche": "Nom affiché",
+    "guichetCible": "Guichet cible",
+    "priorite": "Priorité (0–100)",
+    "usagerId": "ID usager (optionnel)",
+    "rdvId": "ID rendez-vous (optionnel)",
+    "submit": "Ajouter à la file",
+    "success": "Ticket créé",
+    "cancel": "Fermer"
+  },
+  "toasts": {
+    "appeler": "Ticket appelé",
+    "prendre": "Prise en charge",
+    "terminer": "Ticket terminé",
+    "annuler": "Ticket annulé",
+    "noShow": "Marqué absent",
+    "priorite": "Priorité mise à jour",
+    "wsRefresh": "File mise à jour"
+  }
+}

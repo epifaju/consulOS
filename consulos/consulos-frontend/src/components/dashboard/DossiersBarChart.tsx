@@ -51,11 +51,11 @@ export function DossiersBarChart({ data }: DossiersBarChartProps) {
       <CardHeader>
         <CardTitle className="text-base">{t('charts.dossiers')}</CardTitle>
       </CardHeader>
-      <CardContent className="h-72">
+      <CardContent className="h-72 w-full min-w-0">
         {chartData.length === 0 ? (
           <p className="text-muted-foreground text-sm">{t('empty')}</p>
         ) : (
-          <ResponsiveContainer width="100%" height="100%">
+          <ResponsiveContainer width="100%" height="100%" minWidth={0}>
             <BarChart data={chartData}>
               <CartesianGrid strokeDasharray="3 3" />
               <XAxis dataKey="typeService" tick={{ fontSize: 11 }} />

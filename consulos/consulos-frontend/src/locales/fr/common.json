@@ -6,6 +6,8 @@
   "search": "Rechercher",
   "actions": "Actions",
   "logout": "Déconnexion",
+  "language": "Langue",
+  "openMenu": "Ouvrir le menu",
   "profile": "Profil",
   "notifications": "Notifications",
   "notificationPanel": {
@@ -20,6 +22,7 @@
   },
   "nav": {
     "dashboard": "Tableau de bord",
+    "accueil": "Accueil",
     "usagers": "Usagers",
     "dossiers": "Dossiers",
     "rendezvous": "Rendez-vous",
@@ -28,5 +31,9 @@
     "reporting": "Reporting",
     "regional": "Réseau",
     "administration": "Administration"
+  },
+  "offline": {
+    "title": "Hors ligne",
+    "description": "Reconnectez-vous pour charger les données."
   }
 }

@@ -3,16 +3,23 @@ import { Client } from '@stomp/stompjs'
 import SockJS from 'sockjs-client'
 import { useQueryClient } from '@tanstack/react-query'
 import { toast } from '@/hooks/use-toast'
+import { fileAttenteKeys } from '@/hooks/useFileAttente'
 import { notificationKeys } from '@/hooks/useNotifications'
 import { useAuthStore } from '@/stores/authStore'
+import { parseFileTicketWsEvent } from '@/types/fileAttente'
 import type { NotificationItem } from '@/types/notification'
+import { canViewFileAttente } from '@/utils/rolePermissions'
 
 /**
  * Maintient une connexion STOMP (/api/v1/ws) tant que l'utilisateur est authentifié.
+ * S'abonne aux notifications perso ; au topic file d'attente org seulement si file:read.
  */
 export function useNotificationSocket(enabled: boolean): void {
   const queryClient = useQueryClient()
   const accessToken = useAuthStore((s) => s.accessToken)
+  const organisationId = useAuthStore((s) => s.user?.organisationId)
+  const role = useAuthStore((s) => s.user?.role)
+  const canSubscribeFile = canViewFileAttente(role)
 
   useEffect(() => {
     if (!enabled || !accessToken) {
@@ -40,6 +47,14 @@ export function useNotificationSocket(enabled: boolean): void {
             void queryClient.invalidateQueries({ queryKey: notificationKeys.unread })
           }
         })
+
+        if (organisationId && canSubscribeFile) {
+          client.subscribe(`/topic/file.${organisationId}`, (frame) => {
+            // Contrat minimal : ticketId + eventType. Ne jamais lire nomAffiche / PII ici.
+            void parseFileTicketWsEvent(frame.body)
+            void queryClient.invalidateQueries({ queryKey: fileAttenteKeys.all })
+          })
+        }
       },
     })
 
@@ -48,5 +63,5 @@ export function useNotificationSocket(enabled: boolean): void {
     return () => {
       void client.deactivate()
     }
-  }, [accessToken, enabled, queryClient])
+  }, [accessToken, canSubscribeFile, enabled, organisationId, queryClient])
 }

@@ -29,35 +29,34 @@ class AdminRoleServiceTest {
     }
 
     @Test
-    void list_shouldPreferCatalogPermissionsOverDb() {
+    void list_shouldPreferDbPermissionsOverCatalog() {
         RoleEntity role = new RoleEntity();
         role.setId(UUID.randomUUID());
         role.setCode("ROLE_AGENT");
         role.setLibelle("Agent");
-        role.setPermissions("[\"legacy:perm\"]");
+        role.setPermissions("[\"dossiers:read\",\"custom-db:perm\"]");
         when(roleRepository.findAll()).thenReturn(List.of(role));
 
         List<RoleDTO> result = adminRoleService.list();
 
         assertThat(result).hasSize(1);
         assertThat(result.getFirst().code()).isEqualTo("ROLE_AGENT");
-        assertThat(result.getFirst().permissions())
-                .contains("dossiers:write", "usagers:read", "documents:write");
-        assertThat(result.getFirst().permissions()).doesNotContain("legacy:perm");
+        assertThat(result.getFirst().permissions()).containsExactly("dossiers:read", "custom-db:perm");
     }
 
     @Test
-    void list_whenUnknownRole_shouldFallbackToDbJson() {
+    void list_whenDbEmpty_shouldFallbackToCatalog() {
         RoleEntity role = new RoleEntity();
         role.setId(UUID.randomUUID());
-        role.setCode("ROLE_CUSTOM");
-        role.setLibelle("Custom");
-        role.setPermissions("[\"custom:read\"]");
+        role.setCode("ROLE_CAISSIER");
+        role.setLibelle("Caissier");
+        role.setPermissions("[]");
         when(roleRepository.findAll()).thenReturn(List.of(role));
 
         List<RoleDTO> result = adminRoleService.list();
 
-        assertThat(result.getFirst().permissions()).containsExactly("custom:read");
+        assertThat(result.getFirst().permissions())
+                .contains("encaissements:read", "encaissements:write", "dashboard:recettes");
     }
 
     @Test

@@ -1,0 +1,69 @@
+{
+  "title": "Receção",
+  "subtitle": "Balcão e fila de espera do dia",
+  "openFile": "Abrir a fila de espera",
+  "file": {
+    "title": "Fila de espera",
+    "empty": "Nenhum ticket para esta seleção.",
+    "loading": "A carregar a fila…",
+    "error": "Não foi possível carregar a fila de espera.",
+    "filters": {
+      "statut": "Estado",
+      "all": "Todos os estados"
+    },
+    "columns": {
+      "numero": "N.º",
+      "nom": "Nome apresentado",
+      "typeService": "Tipo de serviço",
+      "motif": "Tipo de serviço",
+      "statut": "Estado",
+      "priorite": "Prioridade",
+      "guichet": "Balcão",
+      "actions": "Ações"
+    }
+  },
+  "statuts": {
+    "EN_ATTENTE": "Em espera",
+    "APPELE": "Chamado",
+    "EN_SERVICE": "Em atendimento",
+    "TERMINE": "Concluído",
+    "ANNULE": "Cancelado",
+    "NO_SHOW": "Ausente"
+  },
+  "priorites": {
+    "NORMALE": "Normal",
+    "HAUTE": "Alta",
+    "URGENTE": "Urgente"
+  },
+  "actions": {
+    "create": "Novo ticket",
+    "appeler": "Chamar",
+    "prendre": "Atender",
+    "terminer": "Concluir",
+    "annuler": "Cancelar",
+    "noShow": "Ausente",
+    "priorite": "Prioridade"
+  },
+  "create": {
+    "title": "Criar um ticket",
+    "typeService": "Tipo de serviço",
+    "motif": "Tipo de serviço",
+    "nomAffiche": "Nome apresentado",
+    "guichetCible": "Balcão alvo",
+    "priorite": "Prioridade (0–100)",
+    "usagerId": "ID do utente (opcional)",
+    "rdvId": "ID da marcação (opcional)",
+    "submit": "Adicionar à fila",
+    "success": "Ticket criado",
+    "cancel": "Fechar"
+  },
+  "toasts": {
+    "appeler": "Ticket chamado",
+    "prendre": "Em atendimento",
+    "terminer": "Ticket concluído",
+    "annuler": "Ticket cancelado",
+    "noShow": "Marcado ausente",
+    "priorite": "Prioridade atualizada",
+    "wsRefresh": "Fila atualizada"
+  }
+}

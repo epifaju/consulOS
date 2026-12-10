@@ -32,8 +32,8 @@ import java.util.UUID;
 public class UsagerService {
 
     private static final UUID NO_EXCLUDE_ID = UUID.fromString("00000000-0000-0000-0000-000000000000");
-    private static final String DOUBLON_MOTIF =
-            "Usager(s) avec le même nom, date de naissance et nationalité";
+    private static final String DOUBLON_MOTIF = "EXACT_NOM_DATE_NATIONALITE";
+    private static final double DOUBLON_EXACT_SCORE = 1.0;
 
     private final UsagerRepository usagerRepository;
     private final OrganisationRepository organisationRepository;
@@ -124,7 +124,7 @@ public class UsagerService {
         if (similaires.isEmpty()) {
             return List.of();
         }
-        return List.of(new DoublonGroupDTO(similaires, DOUBLON_MOTIF));
+        return List.of(new DoublonGroupDTO(similaires, DOUBLON_MOTIF, DOUBLON_EXACT_SCORE));
     }
 
     @Transactional(readOnly = true)

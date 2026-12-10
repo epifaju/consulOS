@@ -1,19 +1,24 @@
-import axios from 'axios'
 import { apiClient } from '@/lib/apiClient'
+import { refreshAccessToken } from '@/lib/refreshSession'
 import { useAuthStore } from '@/stores/authStore'
 import type { ApiResponse } from '@/types/api'
-import type { RefreshResponse } from '@/types/auth'
 import type { UserProfile } from '@/types/user'
 
+let inFlight: Promise<boolean> | null = null
+
 /** Restaure la session depuis le cookie refresh (rechargement de page). */
-export async function bootstrapAuthSession(): Promise<boolean> {
+export function bootstrapAuthSession(): Promise<boolean> {
+  if (!inFlight) {
+    inFlight = restoreSession().finally(() => {
+      inFlight = null
+    })
+  }
+  return inFlight
+}
+
+async function restoreSession(): Promise<boolean> {
   try {
-    const refreshResponse = await axios.post<ApiResponse<RefreshResponse>>(
-      '/api/v1/auth/refresh',
-      {},
-      { withCredentials: true },
-    )
-    const accessToken = refreshResponse.data.data?.accessToken
+    const accessToken = await refreshAccessToken()
     if (!accessToken) {
       return false
     }

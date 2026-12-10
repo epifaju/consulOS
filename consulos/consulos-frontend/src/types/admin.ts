@@ -1,3 +1,5 @@
+import { z } from 'zod'
+
 export interface UserAdmin {
   id: string
   email: string
@@ -37,6 +39,13 @@ export interface Role {
   libelle: string
   permissions: string[]
 }
+
+export const roleUpdateRequestSchema = z.object({
+  libelle: z.string().trim().min(1).max(120).optional(),
+  permissions: z.array(z.string().min(1)),
+})
+
+export type RoleUpdateRequest = z.infer<typeof roleUpdateRequestSchema>
 
 export interface Organisation {
   id: string

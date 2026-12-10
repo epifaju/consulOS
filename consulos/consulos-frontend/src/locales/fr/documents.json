@@ -72,5 +72,20 @@
     "ocrPrefillCreate": "Pré-remplir nouvel usager",
     "ocrPrefillEdit": "Pré-remplir fiche usager",
     "ocrConfidence": "Confiance suggestions : {{value}} %"
+  },
+  "versions": {
+    "title": "Historique des versions",
+    "empty": "Aucune version archivée",
+    "versionLabel": "Version {{version}}",
+    "current": "Courante",
+    "download": "Télécharger",
+    "restore": "Restaurer",
+    "restoreConfirm": "Restaurer la version {{version}} ? La version courante sera archivée.",
+    "restored": "Version restaurée",
+    "error": {
+      "list": "Impossible de charger l'historique des versions",
+      "download": "Impossible de télécharger cette version",
+      "restore": "Impossible de restaurer cette version"
+    }
   }
 }

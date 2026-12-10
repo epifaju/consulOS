@@ -12,8 +12,10 @@ import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 
 import java.time.LocalDate;
+import java.time.OffsetDateTime;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.UUID;
 
 @Getter
 @Setter
@@ -64,4 +66,13 @@ public class UsagerEntity extends BaseEntity {
     private Map<String, Object> metadata = new HashMap<>();
 
     private Boolean actif = true;
+
+    @Column(name = "anonymise_at")
+    private OffsetDateTime anonymiseAt;
+
+    @Column(name = "anonymise_par")
+    private UUID anonymisePar;
+
+    @Column(name = "anonymisation_motif", columnDefinition = "TEXT")
+    private String anonymisationMotif;
 }

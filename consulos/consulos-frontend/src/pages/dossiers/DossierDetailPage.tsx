@@ -16,10 +16,16 @@ import {
 import { WorkflowTimeline } from '@/components/dossiers/WorkflowTimeline'
 import { ChecklistViewer } from '@/components/dossiers/ChecklistViewer'
 import { AssignAgentPanel } from '@/components/dossiers/AssignAgentPanel'
+import { AiAssistPanel } from '@/components/dossiers/AiAssistPanel'
+import { PartnersPanel } from '@/components/dossiers/PartnersPanel'
 import { DocumentList } from '@/components/documents/DocumentList'
 import { getStatutBadgeClass } from '@/utils/dossierStatus'
 import { useAuthStore } from '@/stores/authStore'
-import { canAssignDossierAgent } from '@/utils/rolePermissions'
+import {
+  canAssignDossierAgent,
+  canUseAiAssist,
+  canUsePartners,
+} from '@/utils/rolePermissions'
 import type { DossierStatut } from '@/types/dossier'
 
 function hasRole(role: string, ...allowed: string[]): boolean {
@@ -122,6 +128,8 @@ export function DossierDetailPage() {
 
   const actions = getActions()
   const canAssign = canAssignDossierAgent(userRole)
+  const showPartners = canUsePartners(userRole)
+  const showAiAssist = canUseAiAssist(userRole)
 
   return (
     <div className="space-y-6">
@@ -153,10 +161,12 @@ export function DossierDetailPage() {
           <div className="flex flex-wrap gap-2">
             {actions.map((action) => (
               <Button
-                key={action.statut}
+                key={action.statut + action.label}
                 variant={action.variant ?? 'default'}
                 size="sm"
                 disabled={transitionMutation.isPending}
+                data-testid={`dossier-btn-transition-${action.statut}`}
+                data-requires-motif={action.requiresMotif ? 'true' : 'false'}
                 onClick={() => handleTransition(action)}
               >
                 {action.label}
@@ -244,6 +254,10 @@ export function DossierDetailPage() {
               </div>
             </CardContent>
           </Card>
+          {showPartners && (
+            <PartnersPanel dossierId={dossier.id} usagerId={dossier.usagerId} />
+          )}
+          {showAiAssist && <AiAssistPanel dossierId={dossier.id} />}
         </TabsContent>
 
         <TabsContent value="documents" className="mt-4">

@@ -134,6 +134,7 @@ export function DocumentUploadZone({ dossierId, usagerId, onUploadSuccess }: Doc
         <input
           ref={fileInputRef}
           type="file"
+          data-testid="document-file-input"
           className="hidden"
           accept=".pdf,.jpg,.jpeg,.png,.webp"
           onChange={(e) => {

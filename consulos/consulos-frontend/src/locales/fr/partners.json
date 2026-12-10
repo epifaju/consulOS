@@ -1,0 +1,48 @@
+{
+  "title": "Partenaires",
+  "disclaimer": {
+    "manualOnly": "Résultat informatif ; aucune décision automatique. L’agent reste seul décideur."
+  },
+  "status": {
+    "label": "Statut intégration",
+    "enabled": "Activé",
+    "disabled": "Désactivé",
+    "provider": "Fournisseur : {{provider}}",
+    "ofpra": "OFPRA : {{state}}",
+    "dgfip": "DGFiP : {{state}}",
+    "unavailable": "Intégrations partenaires indisponibles (flag désactivé ou non déployé)."
+  },
+  "ofpra": {
+    "consult": "Consultation OFPRA"
+  },
+  "dgfip": {
+    "consult": "Consultation DGFiP"
+  },
+  "exchanges": {
+    "title": "Historique des échanges",
+    "empty": "Aucun échange partenaire pour ce dossier.",
+    "loading": "Chargement des échanges…",
+    "partner": "Partenaire",
+    "result": "Résultat"
+  },
+  "exchange": {
+    "status": {
+      "PENDING": "En cours",
+      "FOUND": "Trouvé",
+      "NOT_FOUND": "Non trouvé",
+      "UNKNOWN": "Inconnu",
+      "ERROR": "Erreur",
+      "TIMEOUT": "Délai dépassé"
+    }
+  },
+  "errors": {
+    "disabled": "Les intégrations partenaires sont désactivées.",
+    "misconfigured": "Configuration partenaire incomplète.",
+    "timeout": "Délai d’attente partenaire dépassé.",
+    "upstream": "Erreur côté partenaire.",
+    "generic": "La consultation partenaire a échoué."
+  },
+  "actions": {
+    "pending": "Consultation en cours…"
+  }
+}

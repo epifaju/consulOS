@@ -4,6 +4,7 @@ import java.util.List;
 
 public record DoublonGroupDTO(
         List<UsagerSummaryDTO> similaires,
-        String motif
+        String motif,
+        double score
 ) {
 }

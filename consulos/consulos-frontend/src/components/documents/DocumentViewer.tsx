@@ -10,6 +10,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog'
+import { DocumentVersionsPanel } from '@/components/documents/DocumentVersionsPanel'
 import { documentService } from '@/services/documentService'
 import { useReplaceDocumentFile } from '@/hooks/useDocuments'
 import { useDocumentOcr, useOcrSuggestions } from '@/hooks/useOcr'
@@ -254,6 +255,13 @@ export function DocumentViewer({
               </p>
             )}
           </div>
+          <DocumentVersionsPanel
+            documentId={documentId}
+            enabled={open}
+            onRestored={() => {
+              void fetchBlobUrl()
+            }}
+          />
         </DialogContent>
       </Dialog>
     </>

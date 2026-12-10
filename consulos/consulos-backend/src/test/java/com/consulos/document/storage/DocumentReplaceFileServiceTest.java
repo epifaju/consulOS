@@ -6,9 +6,13 @@ import com.consulos.document.DocumentMapper;
 import com.consulos.document.DocumentRepository;
 import com.consulos.document.MinioStorageService;
 import com.consulos.document.dto.DocumentDTO;
+import com.consulos.document.version.DocumentVersionEntity;
+import com.consulos.document.version.DocumentVersionMapper;
+import com.consulos.document.version.DocumentVersionRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.http.HttpStatus;
@@ -31,6 +35,8 @@ class DocumentReplaceFileServiceTest {
     @Mock
     private DocumentRepository documentRepository;
     @Mock
+    private DocumentVersionRepository documentVersionRepository;
+    @Mock
     private MinioStorageService minioStorageService;
 
     private DocumentReplaceFileService service;
@@ -41,7 +47,13 @@ class DocumentReplaceFileServiceTest {
 
     @BeforeEach
     void setUp() {
-        service = new DocumentReplaceFileService(documentRepository, minioStorageService, new DocumentMapper());
+        service = new DocumentReplaceFileService(
+                documentRepository,
+                documentVersionRepository,
+                new DocumentVersionMapper(),
+                minioStorageService,
+                new DocumentMapper()
+        );
         documentId = UUID.randomUUID();
         organisationId = UUID.randomUUID();
         dossierId = UUID.randomUUID();
@@ -58,11 +70,12 @@ class DocumentReplaceFileServiceTest {
     }
 
     @Test
-    void replaceFile_shouldUploadNewObjectAndBumpVersion() {
+    void replaceFile_shouldArchivePreviousAndBumpVersionWithoutMinioDelete() {
         MockMultipartFile file = new MockMultipartFile(
                 "file", "new.pdf", "", new byte[]{1, 2, 3});
         when(documentRepository.findByIdAndOrganisationIdAndActifTrue(documentId, organisationId))
                 .thenReturn(Optional.of(document));
+        when(documentVersionRepository.save(any(DocumentVersionEntity.class))).thenAnswer(inv -> inv.getArgument(0));
         when(minioStorageService.uploadFile(any(), eq(organisationId), eq(dossierId)))
                 .thenReturn("orgs/" + organisationId + "/new.pdf");
         when(documentRepository.save(any(DocumentEntity.class))).thenAnswer(inv -> inv.getArgument(0));
@@ -73,7 +86,12 @@ class DocumentReplaceFileServiceTest {
         assertThat(dto.version()).isEqualTo(2);
         assertThat(dto.tailleOctets()).isEqualTo(3L);
         assertThat(dto.mimeType()).isEqualTo("application/pdf");
-        verify(minioStorageService).deleteFile("orgs/" + organisationId + "/old.pdf");
+
+        ArgumentCaptor<DocumentVersionEntity> versionCaptor = ArgumentCaptor.forClass(DocumentVersionEntity.class);
+        verify(documentVersionRepository).save(versionCaptor.capture());
+        assertThat(versionCaptor.getValue().getVersionNumber()).isEqualTo(1);
+        assertThat(versionCaptor.getValue().getCheminStockage()).isEqualTo("orgs/" + organisationId + "/old.pdf");
+        verify(minioStorageService, never()).deleteFile(any());
     }
 
     @Test

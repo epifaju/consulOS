@@ -23,9 +23,10 @@ public class AdminRoleService {
     }
 
     private RoleDTO toDto(RoleEntity role) {
-        List<String> permissions = RolePermissionsCatalog.PERMISSIONS.getOrDefault(role.getCode(), List.of());
+        // Source prioritaire : JSON DB (édition matrice hypothèse a). Catalog legacy = fallback uniquement.
+        List<String> permissions = parseDbPermissions(role.getPermissions());
         if (permissions.isEmpty()) {
-            permissions = parseDbPermissions(role.getPermissions());
+            permissions = RolePermissionsCatalog.PERMISSIONS.getOrDefault(role.getCode(), List.of());
         }
         return new RoleDTO(role.getId(), role.getCode(), role.getLibelle(), permissions);
     }

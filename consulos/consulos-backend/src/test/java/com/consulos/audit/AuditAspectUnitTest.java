@@ -47,7 +47,11 @@ class AuditAspectUnitTest {
 
     @BeforeEach
     void setUp() {
-        auditAspect = new AuditAspect(auditLogRepository, objectMapper);
+        auditAspect = new AuditAspect(
+                auditLogRepository,
+                objectMapper,
+                new AuditSnapshotSanitizer(objectMapper)
+        );
     }
 
     @AfterEach
@@ -197,6 +201,54 @@ class AuditAspectUnitTest {
     }
 
     @Test
+    void aroundAuditable_shouldRedactNomAfficheInParamsAndResult() throws Throwable {
+        stubAnnotatedMethod("fileTicketCreate");
+        UUID ticketId = UUID.randomUUID();
+        when(joinPoint.getArgs()).thenReturn(new Object[]{
+                new TicketWithNomAffiche(null, "Martin Clair", "CREATE")
+        });
+        when(methodSignature.getParameterNames()).thenReturn(new String[]{"dto"});
+        when(joinPoint.proceed()).thenReturn(new TicketWithNomAffiche(ticketId, "Martin Clair", "EN_ATTENTE"));
+        when(auditLogRepository.save(any(AuditLogEntity.class))).thenAnswer(inv -> inv.getArgument(0));
+
+        auditAspect.aroundAuditable(joinPoint);
+
+        ArgumentCaptor<AuditLogEntity> captor = ArgumentCaptor.forClass(AuditLogEntity.class);
+        verify(auditLogRepository).save(captor.capture());
+        AuditLogEntity saved = captor.getValue();
+        assertThat(saved.getAction()).isEqualTo("FILE_TICKET_CREATE");
+        assertThat(saved.getEntiteType()).isEqualTo("FILE_TICKET");
+        assertThat(saved.getAncienEtat()).contains("[REDACTED]");
+        assertThat(saved.getAncienEtat()).doesNotContain("Martin");
+        assertThat(saved.getNouvelEtat()).contains("[REDACTED]");
+        assertThat(saved.getNouvelEtat()).doesNotContain("Martin");
+    }
+
+    @Test
+    void aroundAuditable_shouldRedactPartnerAndAiSensitiveFields() throws Throwable {
+        stubAnnotatedMethod("miscAction");
+        when(joinPoint.getArgs()).thenReturn(new Object[]{
+                new PartnerSensitivePayload("12 345", "REF-X", "intent secret", "draft secret")
+        });
+        when(methodSignature.getParameterNames()).thenReturn(new String[]{"request"});
+        when(joinPoint.proceed()).thenReturn(new AiTextPayload("sortie IA confidentielle", "fp-1"));
+        when(auditLogRepository.save(any(AuditLogEntity.class))).thenAnswer(inv -> inv.getArgument(0));
+
+        auditAspect.aroundAuditable(joinPoint);
+
+        ArgumentCaptor<AuditLogEntity> captor = ArgumentCaptor.forClass(AuditLogEntity.class);
+        verify(auditLogRepository).save(captor.capture());
+        assertThat(captor.getValue().getAncienEtat()).contains("[REDACTED]");
+        assertThat(captor.getValue().getAncienEtat()).doesNotContain("12 345");
+        assertThat(captor.getValue().getAncienEtat()).doesNotContain("REF-X");
+        assertThat(captor.getValue().getAncienEtat()).doesNotContain("intent secret");
+        assertThat(captor.getValue().getAncienEtat()).doesNotContain("draft secret");
+        assertThat(captor.getValue().getNouvelEtat()).contains("[REDACTED]");
+        assertThat(captor.getValue().getNouvelEtat()).doesNotContain("sortie IA");
+        assertThat(captor.getValue().getNouvelEtat()).contains("fp-1");
+    }
+
+    @Test
     void aroundAuditable_invalidMdcUuid_shouldFallbackToSecurityContextUserId() throws Throwable {
         stubAnnotatedMethod("miscAction");
         UUID securityUserId = UUID.randomUUID();
@@ -237,7 +289,11 @@ class AuditAspectUnitTest {
     void aroundAuditable_whenSerializeFails_shouldStoreSerializationError() throws Throwable {
         ObjectMapper failingMapper = org.mockito.Mockito.mock(ObjectMapper.class);
         when(failingMapper.writeValueAsString(any())).thenThrow(new RuntimeException("json boom"));
-        auditAspect = new AuditAspect(auditLogRepository, failingMapper);
+        auditAspect = new AuditAspect(
+                auditLogRepository,
+                failingMapper,
+                new AuditSnapshotSanitizer(failingMapper)
+        );
 
         stubAnnotatedMethod("miscAction");
         when(joinPoint.getArgs()).thenReturn(new Object[]{"x"});
@@ -310,9 +366,27 @@ class AuditAspectUnitTest {
         @Auditable(action = "X", entiteType = "CUSTOM")
         void explicitType() {
         }
+
+        @Auditable(action = "FILE_TICKET_CREATE", entiteType = "FILE_TICKET")
+        void fileTicketCreate() {
+        }
     }
 
     record ResultWithId(UUID id) {
+    }
+
+    record TicketWithNomAffiche(UUID id, String nomAffiche, String statut) {
+    }
+
+    record PartnerSensitivePayload(
+            String identifiantFiscal,
+            String referenceExterne,
+            String intent,
+            String draft
+    ) {
+    }
+
+    record AiTextPayload(String text, String requestFingerprint) {
     }
 
     static final class BeanWithGetId {

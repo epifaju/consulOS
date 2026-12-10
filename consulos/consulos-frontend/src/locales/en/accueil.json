@@ -1,0 +1,69 @@
+{
+  "title": "Front desk",
+  "subtitle": "Counter and queue for today",
+  "openFile": "Open the queue",
+  "file": {
+    "title": "Queue",
+    "empty": "No tickets for this selection.",
+    "loading": "Loading queue…",
+    "error": "Unable to load the queue.",
+    "filters": {
+      "statut": "Status",
+      "all": "All statuses"
+    },
+    "columns": {
+      "numero": "No.",
+      "nom": "Display name",
+      "typeService": "Service type",
+      "motif": "Service type",
+      "statut": "Status",
+      "priorite": "Priority",
+      "guichet": "Counter",
+      "actions": "Actions"
+    }
+  },
+  "statuts": {
+    "EN_ATTENTE": "Waiting",
+    "APPELE": "Called",
+    "EN_SERVICE": "In service",
+    "TERMINE": "Done",
+    "ANNULE": "Cancelled",
+    "NO_SHOW": "No-show"
+  },
+  "priorites": {
+    "NORMALE": "Normal",
+    "HAUTE": "High",
+    "URGENTE": "Urgent"
+  },
+  "actions": {
+    "create": "New ticket",
+    "appeler": "Call",
+    "prendre": "Take",
+    "terminer": "Complete",
+    "annuler": "Cancel",
+    "noShow": "No-show",
+    "priorite": "Priority"
+  },
+  "create": {
+    "title": "Create a ticket",
+    "typeService": "Service type",
+    "motif": "Service type",
+    "nomAffiche": "Display name",
+    "guichetCible": "Target counter",
+    "priorite": "Priority (0–100)",
+    "usagerId": "User ID (optional)",
+    "rdvId": "Appointment ID (optional)",
+    "submit": "Add to queue",
+    "success": "Ticket created",
+    "cancel": "Close"
+  },
+  "toasts": {
+    "appeler": "Ticket called",
+    "prendre": "Taken in charge",
+    "terminer": "Ticket completed",
+    "annuler": "Ticket cancelled",
+    "noShow": "Marked no-show",
+    "priorite": "Priority updated",
+    "wsRefresh": "Queue updated"
+  }
+}

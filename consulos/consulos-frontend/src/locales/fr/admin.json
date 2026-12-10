@@ -34,14 +34,25 @@
   },
   "roles": {
     "title": "Rôles et permissions",
-    "readonly": "Les permissions sont définies dans le code applicatif (lecture seule)."
+    "edit": "Modifiez le libellé et les permissions des rôles système. Le code reste figé.",
+    "save": "Enregistrer",
+    "savePending": "Enregistrement…",
+    "saved": "Rôle enregistré",
+    "permissions": "Permissions",
+    "libelle": "Libellé",
+    "code": "Code",
+    "codeFrozen": "Le code du rôle est figé et ne peut pas être modifié.",
+    "invalidPermission": "Permissions ou libellé invalides.",
+    "forbidden": "Modification interdite."
   },
   "parametres": {
     "title": "Paramètres du poste",
     "tabs": {
       "general": "Général",
       "horaires": "Horaires",
-      "tarifs": "Tarifs"
+      "tarifs": "Tarifs",
+      "conservation": "Conservation",
+      "auditRetention": "Rétention audit"
     },
     "general": "Informations générales",
     "creneaux": "Créneaux horaires",
@@ -52,6 +63,62 @@
       "pays": "Code pays",
       "langue": "Langue par défaut",
       "devise": "Devise"
+    }
+  },
+  "conservation": {
+    "adminOnly": "Réservé aux administrateurs.",
+    "loading": "Chargement…",
+    "noAutoPurgeHint": "Les échéances signalent les documents à examiner : aucune purge automatique n’est exécutée.",
+    "politiquesTitle": "Durées de conservation par type",
+    "echeancesTitle": "Échéances à signaler",
+    "emptyPolitiques": "Aucune politique configurée.",
+    "emptyEcheances": "Aucune échéance à signaler.",
+    "saved": "Politique de conservation enregistrée",
+    "invalidDuree": "La durée doit être un entier entre 1 et 600 mois.",
+    "echeanceAt": "Échéance",
+    "months": "mois",
+    "fields": {
+      "dureeMois": "Durée (mois)",
+      "actif": "Actif"
+    },
+    "documentTypes": {
+      "PASSEPORT": "Passeport",
+      "CNI": "Carte nationale d’identité",
+      "TITRE_SEJOUR": "Titre de séjour",
+      "ACTE_ETAT_CIVIL": "Acte d’état civil",
+      "JUSTIFICATIF_DOMICILE": "Justificatif de domicile",
+      "AUTRE": "Autre"
+    }
+  },
+  "auditRetention": {
+    "adminOnly": "Réservé aux administrateurs.",
+    "loading": "Chargement…",
+    "appendOnlyHint": "Le journal d’audit est append-only : la purge retire uniquement les entrées hors rétention, sans modification des lignes conservées.",
+    "configTitle": "Durée de rétention",
+    "purgeTitle": "Purge",
+    "runsTitle": "Historique des purges",
+    "fields": {
+      "retentionYears": "Années de rétention (1–30)"
+    },
+    "invalidYears": "Indiquez un entier entre 1 et 30.",
+    "saved": "Rétention audit enregistrée",
+    "dryRun": "Simulation (dry-run)",
+    "purge": "Purger",
+    "pending": "En cours…",
+    "confirmDryRunTitle": "Lancer une simulation ?",
+    "confirmDryRunBody": "Aucune suppression réelle. Le système calcule combien d’entrées seraient purgées.",
+    "confirmPurgeTitle": "Confirmer la purge ?",
+    "confirmPurgeBody": "Les entrées d’audit hors période de rétention seront définitivement purgées.",
+    "dryRunSuccess": "Simulation : {{count}} entrée(s) seraient purgées",
+    "purgeSuccess": "Purge terminée : {{count}} entrée(s) purgée(s)",
+    "emptyRuns": "Aucun run de purge enregistré.",
+    "runDryRun": "Simulation",
+    "runPurge": "Purge",
+    "candidatesCount": "candidat(s)",
+    "deletedCount": "entrée(s) purgée(s)",
+    "triggeredBy": {
+      "ADMIN": "Administrateur",
+      "JOB": "Tâche planifiée"
     }
   },
   "audit": {

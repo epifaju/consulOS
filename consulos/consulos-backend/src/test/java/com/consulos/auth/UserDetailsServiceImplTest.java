@@ -69,7 +69,8 @@ class UserDetailsServiceImplTest {
 
         assertThatThrownBy(() -> userDetailsService.loadUserByUsername("missing@consulos.local"))
                 .isInstanceOf(UsernameNotFoundException.class)
-                .hasMessageContaining("missing@consulos.local");
+                .hasMessageContaining("m***@consulos.local")
+                .hasMessageNotContaining("missing@consulos.local");
     }
 
     @Test

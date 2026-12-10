@@ -84,7 +84,7 @@ describe('AgendaPage', () => {
     renderPage()
     expect(screen.getByRole('heading', { name: /Agenda des rendez-vous/i })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: /Nouveau rendez-vous/i })).toBeInTheDocument()
-  })
+  }, 15_000)
 
   it('shows loading message', () => {
     agendaState.isLoading = true

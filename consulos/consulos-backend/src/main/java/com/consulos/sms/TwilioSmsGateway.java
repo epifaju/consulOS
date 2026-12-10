@@ -1,5 +1,6 @@
 package com.consulos.sms;
 
+import com.consulos.logging.SensitiveDataMasker;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.MediaType;
@@ -59,7 +60,7 @@ public class TwilioSmsGateway implements SmsGateway {
                     : null;
             return SmsSendResult.ok(providerRef);
         } catch (Exception ex) {
-            log.warn("Échec envoi Twilio vers {}: {}", toE164, ex.getMessage());
+            log.warn("Échec envoi Twilio vers {}: {}", SensitiveDataMasker.maskPhone(toE164), ex.getMessage());
             return SmsSendResult.failed(ex.getMessage());
         }
     }

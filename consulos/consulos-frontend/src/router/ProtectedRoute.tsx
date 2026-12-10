@@ -23,7 +23,9 @@ export function ProtectedRoute({ roles }: ProtectedRouteProps) {
       <div className="flex min-h-screen items-center justify-center bg-surface p-4">
         <Card className="w-full max-w-md">
           <CardHeader>
-            <CardTitle className="text-danger">{t('forbiddenTitle')}</CardTitle>
+            <CardTitle role="heading" aria-level={1} className="text-danger">
+              {t('forbiddenTitle')}
+            </CardTitle>
           </CardHeader>
           <CardContent>
             <p className="text-muted-foreground text-sm">{t('forbiddenMessage')}</p>

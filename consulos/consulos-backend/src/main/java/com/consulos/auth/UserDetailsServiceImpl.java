@@ -3,6 +3,7 @@ package com.consulos.auth;
 import com.consulos.auth.entity.UserEntity;
 import com.consulos.auth.repository.UserRepository;
 import com.consulos.common.BusinessException;
+import com.consulos.logging.SensitiveDataMasker;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -21,7 +22,8 @@ public class UserDetailsServiceImpl implements UserDetailsService {
     @Transactional(readOnly = true)
     public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
         UserEntity user = userRepository.findByEmail(email)
-                .orElseThrow(() -> new UsernameNotFoundException("Utilisateur introuvable: " + email));
+                .orElseThrow(() -> new UsernameNotFoundException(
+                        "Utilisateur introuvable: " + SensitiveDataMasker.maskEmail(email)));
         return toUserDetails(user);
     }
 

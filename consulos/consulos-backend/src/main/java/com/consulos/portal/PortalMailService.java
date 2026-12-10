@@ -1,5 +1,6 @@
 package com.consulos.portal;
 
+import com.consulos.logging.SensitiveDataMasker;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
@@ -38,9 +39,9 @@ public class PortalMailService {
                 """.formatted(dossierReference, portalUrlBase, token));
         try {
             mailSender.send(message);
-            log.info("Email portail envoyé à {} pour {}", email, dossierReference);
+            log.info("Email portail envoyé à {} pour {}", SensitiveDataMasker.maskEmail(email), dossierReference);
         } catch (Exception ex) {
-            log.warn("Échec envoi email portail à {}: {}", email, ex.getMessage());
+            log.warn("Échec envoi email portail à {}: {}", SensitiveDataMasker.maskEmail(email), ex.getMessage());
         }
     }
 }

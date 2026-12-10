@@ -17,6 +17,9 @@ consulos:
     public-key-path: classpath:test-secrets/jwt-public.pem
   auth:
     password-reset-secret: test-reset-secret
+  minio:
+    # Évite d'appeler MinIO pendant les contextes Spring de tests unitaires
+    sse-enabled: ${MINIO_SSE_ENABLED:false}
 
 logging:
   level:

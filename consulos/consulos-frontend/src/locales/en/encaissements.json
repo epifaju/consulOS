@@ -70,6 +70,8 @@
   "journal": {
     "exportExcel": "Export Excel",
     "exportExcelPending": "Exporting...",
+    "exportCsv": "Export CSV",
+    "exportCsvPending": "Exporting CSV...",
     "title": "Cash journal",
     "mode": "Method",
     "count": "Transactions",

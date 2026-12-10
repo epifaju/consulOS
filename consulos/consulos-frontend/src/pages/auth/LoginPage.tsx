@@ -115,12 +115,14 @@ export function LoginPage() {
           <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-primary-lighter text-xl font-bold text-primary">
             CO
           </div>
-          <CardTitle className="text-2xl text-primary">ConsulOS</CardTitle>
+          <CardTitle className="text-2xl text-primary" role="heading" aria-level={1}>
+            ConsulOS
+          </CardTitle>
           <p className="text-muted-foreground text-sm">{t('welcome')}</p>
         </CardHeader>
         <CardContent>
           <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+            <form noValidate onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
               <FormField
                 control={form.control}
                 name="email"
@@ -128,7 +130,7 @@ export function LoginPage() {
                   <FormItem>
                     <FormLabel>{t('email')}</FormLabel>
                     <FormControl>
-                      <Input type="email" autoComplete="email" {...field} />
+                      <Input type="email" autoComplete="email" data-testid="login-email" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -149,7 +151,7 @@ export function LoginPage() {
                       </Link>
                     </div>
                     <FormControl>
-                      <Input type="password" autoComplete="current-password" {...field} />
+                      <Input type="password" autoComplete="current-password" data-testid="login-password" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -166,6 +168,7 @@ export function LoginPage() {
                 type="submit"
                 className="w-full bg-primary hover:bg-primary/90"
                 disabled={loginMutation.isPending}
+                data-testid="login-submit"
               >
                 {loginMutation.isPending ? (
                   <>

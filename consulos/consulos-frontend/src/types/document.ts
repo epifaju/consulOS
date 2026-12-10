@@ -1,3 +1,5 @@
+import { z } from 'zod'
+
 export type StatutControle = 'RECU' | 'LISIBLE' | 'COMPLET' | 'A_CORRIGER' | 'VALIDE'
 
 export type TypeDocument =
@@ -70,6 +72,21 @@ export interface DownloadUrl {
   url: string
   expiresAt: string
 }
+
+export const documentVersionSchema = z.object({
+  documentId: z.string().uuid(),
+  versionNumber: z.number().int().positive(),
+  nomOriginal: z.string(),
+  mimeType: z.string().nullish(),
+  tailleOctets: z.number().nullish(),
+  createdAt: z.string(),
+  createdBy: z.string().uuid().nullish(),
+  isCurrent: z.boolean(),
+})
+
+export type DocumentVersion = z.infer<typeof documentVersionSchema>
+
+export const documentVersionListSchema = z.array(documentVersionSchema)
 
 export interface DocumentUploadParams {
   file: File

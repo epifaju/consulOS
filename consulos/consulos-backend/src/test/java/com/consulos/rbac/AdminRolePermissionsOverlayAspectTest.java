@@ -22,29 +22,17 @@ class AdminRolePermissionsOverlayAspectTest {
     private final AdminRolePermissionsOverlayAspect aspect = new AdminRolePermissionsOverlayAspect();
 
     @Test
-    void overlay_shouldReplaceLegacyCatalogPermissions() throws Throwable {
+    void overlay_shouldPassThroughDbPermissions() throws Throwable {
         UUID id = UUID.randomUUID();
-        when(joinPoint.proceed()).thenReturn(List.of(
-                new RoleDTO(id, "ROLE_CAISSIER", "Caissier", List.of("encaissements:read"))
-        ));
+        List<RoleDTO> fromService = List.of(
+                new RoleDTO(id, "ROLE_CAISSIER", "Caissier", List.of("encaissements:read", "db:only"))
+        );
+        when(joinPoint.proceed()).thenReturn(fromService);
 
         @SuppressWarnings("unchecked")
         List<RoleDTO> result = (List<RoleDTO>) aspect.overlayUnifiedPermissions(joinPoint);
 
-        assertThat(result.getFirst().permissions()).contains("usagers:read", "encaissements:write");
-        assertThat(result.getFirst().id()).isEqualTo(id);
-    }
-
-    @Test
-    void overlay_shouldKeepUnknownRolePermissions() throws Throwable {
-        UUID id = UUID.randomUUID();
-        when(joinPoint.proceed()).thenReturn(List.of(
-                new RoleDTO(id, "ROLE_CUSTOM", "Custom", List.of("custom:read"))
-        ));
-
-        @SuppressWarnings("unchecked")
-        List<RoleDTO> result = (List<RoleDTO>) aspect.overlayUnifiedPermissions(joinPoint);
-
-        assertThat(result.getFirst().permissions()).containsExactly("custom:read");
+        assertThat(result).isSameAs(fromService);
+        assertThat(result.getFirst().permissions()).containsExactly("encaissements:read", "db:only");
     }
 }

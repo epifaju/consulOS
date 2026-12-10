@@ -38,4 +38,10 @@ export const encaissementService = {
       params: { dateDebut, dateFin: dateFin ?? dateDebut },
       responseType: 'blob',
     }),
+
+  exportCsv: (dateDebut: string, dateFin?: string) =>
+    apiClient.get<Blob>('/encaissements/export/csv', {
+      params: { dateDebut, dateFin: dateFin ?? dateDebut },
+      responseType: 'blob',
+    }),
 }

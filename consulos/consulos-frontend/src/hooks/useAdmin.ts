@@ -1,6 +1,11 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { adminService } from '@/services/adminService'
-import type { Organisation, UserCreateRequest, UserUpdateRequest } from '@/types/admin'
+import type {
+  Organisation,
+  RoleUpdateRequest,
+  UserCreateRequest,
+  UserUpdateRequest,
+} from '@/types/admin'
 
 export function useAdminUsers(page = 0) {
   return useQuery({
@@ -18,6 +23,17 @@ export function useAdminRoles() {
     queryFn: async () => {
       const response = await adminService.listRoles()
       return response.data.data
+    },
+  })
+}
+
+export function useUpdateRole() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: ({ id, dto }: { id: string; dto: RoleUpdateRequest }) =>
+      adminService.updateRole(id, dto),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: ['admin-roles'] })
     },
   })
 }

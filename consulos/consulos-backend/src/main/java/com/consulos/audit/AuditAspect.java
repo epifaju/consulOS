@@ -32,6 +32,7 @@ public class AuditAspect {
 
     private final AuditLogRepository auditLogRepository;
     private final ObjectMapper objectMapper;
+    private final AuditSnapshotSanitizer snapshotSanitizer;
 
     @Pointcut("@annotation(com.consulos.audit.Auditable)"
             + " || @annotation(com.consulos.dossier.Auditable)"
@@ -99,7 +100,7 @@ public class AuditAspect {
             payload.put("errorMessage", error.getMessage());
             return safeSerialize(payload);
         }
-        return safeSerialize(result);
+        return safeSerialize(sanitize(result));
     }
 
     private Map<String, Object> buildParamsSnapshot(ProceedingJoinPoint joinPoint) {
@@ -116,14 +117,7 @@ public class AuditAspect {
     }
 
     private Object sanitize(Object value) {
-        if (value == null) {
-            return null;
-        }
-        String typeName = value.getClass().getSimpleName().toLowerCase();
-        if (typeName.contains("password") || typeName.contains("multipart")) {
-            return "[REDACTED]";
-        }
-        return value;
+        return snapshotSanitizer.sanitize(value);
     }
 
     private Optional<AuditMetadata> resolveMetadata(ProceedingJoinPoint joinPoint) {

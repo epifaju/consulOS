@@ -92,7 +92,7 @@ export function UsagersPage() {
           value={typeFilter}
           onValueChange={(value) => setTypeFilter(value as TypeUsager | 'ALL')}
         >
-          <SelectTrigger>
+          <SelectTrigger aria-label={t('filters.type')}>
             <SelectValue placeholder={t('filters.type')} />
           </SelectTrigger>
           <SelectContent>
@@ -112,17 +112,19 @@ export function UsagersPage() {
       {isLoading ? (
         <UsagersTableSkeleton />
       ) : (
-        <div className="rounded-md border bg-white">
+        <div className="overflow-x-auto rounded-md border bg-white">
           <Table>
             <TableHeader>
               <TableRow>
                 <TableHead>{t('columns.numero')}</TableHead>
                 <TableHead>{t('columns.fullName')}</TableHead>
-                <TableHead>{t('columns.nationality')}</TableHead>
+                <TableHead className="hidden md:table-cell">{t('columns.nationality')}</TableHead>
                 <TableHead>{t('columns.type')}</TableHead>
-                <TableHead>{t('columns.phone')}</TableHead>
-                <TableHead>{t('columns.email')}</TableHead>
-                <TableHead className="text-right">{t('columns.actions')}</TableHead>
+                <TableHead className="hidden lg:table-cell">{t('columns.phone')}</TableHead>
+                <TableHead className="hidden lg:table-cell">{t('columns.email')}</TableHead>
+                <TableHead className="sticky right-0 bg-white text-right shadow-[-4px_0_8px_-4px_rgba(0,0,0,0.1)]">
+                  {t('columns.actions')}
+                </TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -139,16 +141,16 @@ export function UsagersPage() {
                     <TableCell>
                       {usager.prenom} {usager.nom}
                     </TableCell>
-                    <TableCell>{usager.nationalite ?? '—'}</TableCell>
+                    <TableCell className="hidden md:table-cell">{usager.nationalite ?? '—'}</TableCell>
                     <TableCell>
                       <Badge variant="secondary">{usager.typeUsager}</Badge>
                     </TableCell>
-                    <TableCell>{usager.telephone ?? '—'}</TableCell>
-                    <TableCell>{usager.email ?? '—'}</TableCell>
-                    <TableCell className="text-right">
+                    <TableCell className="hidden lg:table-cell">{usager.telephone ?? '—'}</TableCell>
+                    <TableCell className="hidden lg:table-cell">{usager.email ?? '—'}</TableCell>
+                    <TableCell className="sticky right-0 bg-white text-right shadow-[-4px_0_8px_-4px_rgba(0,0,0,0.1)]">
                       <div className="flex justify-end gap-1">
                         <Button variant="ghost" size="icon" asChild>
-                          <Link to={`/usagers/${usager.id}`}>
+                          <Link to={`/usagers/${usager.id}`} aria-label={t('actions.view')}>
                             <Eye className="h-4 w-4" />
                           </Link>
                         </Button>
@@ -156,6 +158,7 @@ export function UsagersPage() {
                           <Button
                             variant="ghost"
                             size="icon"
+                            aria-label={t('actions.edit')}
                             onClick={() => navigate(`/usagers/${usager.id}/edit`)}
                           >
                             <Pencil className="h-4 w-4" />
@@ -165,6 +168,7 @@ export function UsagersPage() {
                           <Button
                             variant="ghost"
                             size="icon"
+                            aria-label={t('delete.confirm')}
                             onClick={() => setDeleteTarget(usager)}
                           >
                             <Trash2 className="h-4 w-4 text-danger" />

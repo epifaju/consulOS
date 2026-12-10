@@ -1,0 +1,48 @@
+{
+  "title": "Partners",
+  "disclaimer": {
+    "manualOnly": "Informational result only; no automatic decision. The agent remains the sole decision-maker."
+  },
+  "status": {
+    "label": "Integration status",
+    "enabled": "Enabled",
+    "disabled": "Disabled",
+    "provider": "Provider: {{provider}}",
+    "ofpra": "OFPRA: {{state}}",
+    "dgfip": "DGFiP: {{state}}",
+    "unavailable": "Partner integrations unavailable (flag off or not deployed)."
+  },
+  "ofpra": {
+    "consult": "OFPRA consultation"
+  },
+  "dgfip": {
+    "consult": "DGFiP consultation"
+  },
+  "exchanges": {
+    "title": "Exchange history",
+    "empty": "No partner exchanges for this file.",
+    "loading": "Loading exchanges…",
+    "partner": "Partner",
+    "result": "Result"
+  },
+  "exchange": {
+    "status": {
+      "PENDING": "Pending",
+      "FOUND": "Found",
+      "NOT_FOUND": "Not found",
+      "UNKNOWN": "Unknown",
+      "ERROR": "Error",
+      "TIMEOUT": "Timed out"
+    }
+  },
+  "errors": {
+    "disabled": "Partner integrations are disabled.",
+    "misconfigured": "Partner configuration is incomplete.",
+    "timeout": "Partner request timed out.",
+    "upstream": "Upstream partner error.",
+    "generic": "Partner consultation failed."
+  },
+  "actions": {
+    "pending": "Consulting…"
+  }
+}

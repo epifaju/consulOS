@@ -4,6 +4,7 @@ import type {
   Organisation,
   PageResponse,
   Role,
+  RoleUpdateRequest,
   UserAdmin,
   UserCreateRequest,
   UserCreateResponse,
@@ -34,6 +35,9 @@ export const adminService = {
 
   listRoles: () =>
     apiClient.get<ApiResponse<Role[]>>('/admin/roles'),
+
+  updateRole: (id: string, dto: RoleUpdateRequest) =>
+    apiClient.put<ApiResponse<Role>>(`/admin/roles/${id}`, dto),
 
   getOrganisation: () =>
     apiClient.get<ApiResponse<Organisation>>('/admin/organisation'),

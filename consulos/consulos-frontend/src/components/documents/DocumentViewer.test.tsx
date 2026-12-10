@@ -29,6 +29,11 @@ vi.mock('@/services/documentService', () => ({
   },
 }))
 
+vi.mock('@/components/documents/DocumentVersionsPanel', () => ({
+  DocumentVersionsPanel: () => <div data-testid="document-versions-panel" />,
+  default: () => <div data-testid="document-versions-panel" />,
+}))
+
 vi.mock('@/hooks/useOcr', () => ({
   useDocumentOcr: () => ocrState,
   useOcrSuggestions: () => suggestionsState,
@@ -130,6 +135,7 @@ describe('DocumentViewer', () => {
     )
     expect(screen.getByText('CAMARA MAMADOU')).toBeInTheDocument()
     expect(screen.getByText(/Confiance suggestions : 82 %/i)).toBeInTheDocument()
+    expect(screen.getByTestId('document-versions-panel')).toBeInTheDocument()
     expect(getContent).toHaveBeenCalledWith('doc-1', 'inline')
   })
 

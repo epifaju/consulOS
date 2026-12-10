@@ -11,6 +11,8 @@ spring:
 consulos:
   cors:
     allowed-origin-patterns: http://localhost:*,http://127.0.0.1:*
+  mail:
+    reset-url: ${CONSULOS_RESET_URL:http://127.0.0.1:3011/reset-password?token=}
   jwt:
     private-key-path: ${JWT_PRIVATE_KEY_PATH:../../secrets/jwt-private.pem}
     public-key-path: ${JWT_PUBLIC_KEY_PATH:../../secrets/jwt-public.pem}

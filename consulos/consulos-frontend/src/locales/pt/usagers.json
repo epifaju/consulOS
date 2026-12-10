@@ -21,11 +21,27 @@
   },
   "actions": {
     "new": "Novo utente",
+    "view": "Ver",
     "edit": "Editar",
     "exportFichePdf": "Ficha PDF",
     "exportFichePdfPending": "A gerar PDF…",
     "exportRgpd": "Exportar dados RGPD",
-    "exportRgpdPending": "A exportar..."
+    "exportRgpdPending": "A exportar...",
+    "anonymiserRgpd": "Anonimizar (RGPD)",
+    "anonymiserRgpdPending": "A anonimizar…"
+  },
+  "anonymisation": {
+    "badgeAnonymise": "Anonimizado",
+    "confirmTitle": "Anonimizar este utente?",
+    "confirmBody": "Esta ação é irreversível. Os dados pessoais serão anonimizados definitivamente ao abrigo do RGPD. O utente não poderá ser editado nem reativado.",
+    "motifLabel": "Motivo",
+    "motifHint": "Indique o motivo legal (10 a 500 caracteres).",
+    "motifInvalid": "O motivo deve ter entre 10 e 500 caracteres.",
+    "cancel": "Cancelar",
+    "success": "Utente anonimizado com sucesso",
+    "alreadyDone": "Este utente já foi anonimizado.",
+    "immutable": "Um utente anonimizado já não pode ser modificado.",
+    "anonymiseAt": "Anonimizado em"
   },
   "pagination": {
     "previous": "Anterior",
@@ -40,13 +56,53 @@
   },
   "doublon": {
     "title": "Possíveis duplicados detetados",
-    "ignore": "Ignorar e continuar"
+    "ignore": "Ignorar e continuar",
+    "score": "Pontuação {{score}}",
+    "motifs": {
+      "EXACT_NOM_DATE_NATIONALITE": "Nome + data de nascimento + nacionalidade",
+      "NUMERO_DOCUMENT": "Número do documento",
+      "PHONETIQUE": "Correspondência fonética",
+      "FUZZY": "Similaridade aproximada"
+    }
   },
   "tabs": {
     "info": "Informações",
     "dossiers": "Processos",
     "documents": "Documentos",
+    "consentements": "Consentimentos",
     "history": "Histórico"
+  },
+  "consentements": {
+    "historyTitle": "Histórico de consentimentos",
+    "formTitle": "Registar um consentimento",
+    "empty": "Nenhum consentimento registado.",
+    "readOnlyAnonymised": "Utente anonimizado: apenas consulta, sem novos registos.",
+    "submit": "Guardar",
+    "submitting": "A guardar…",
+    "success": "Consentimento guardado",
+    "fields": {
+      "type": "Tipo de consentimento",
+      "decision": "Decisão",
+      "consentementAt": "Data do consentimento",
+      "canal": "Canal",
+      "canalOptional": "Canal (opcional)",
+      "commentaire": "Comentário"
+    },
+    "types": {
+      "TRAITEMENT_DONNEES_PERSONNELLES": "Tratamento de dados pessoais",
+      "CONSERVATION_PIECES": "Conservação de documentos",
+      "CONTACT_EMAIL_SMS": "Contacto e-mail / SMS"
+    },
+    "decisions": {
+      "ACCORD": "Acordo",
+      "REVOCATION": "Revogação"
+    },
+    "canaux": {
+      "GUICHET": "Balcão",
+      "TELEPHONE": "Telefone",
+      "EMAIL": "E-mail",
+      "PORTAIL": "Portal"
+    }
   },
   "documents": {
     "empty": "Nenhum documento associado a este utente (diretamente ou via os seus processos)."

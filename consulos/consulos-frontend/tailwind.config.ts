@@ -13,7 +13,7 @@ const config: Config = {
           lighter: '#D6EAF8',
         },
         accent: {
-          DEFAULT: '#2E86C1',
+          DEFAULT: '#1A5276',
           foreground: '#F8FAFC',
         },
         success: '#1E8449',

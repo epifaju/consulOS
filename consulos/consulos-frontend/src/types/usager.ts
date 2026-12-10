@@ -25,6 +25,22 @@ export interface UsagerDetail extends UsagerSummary {
   organisationId: string
   createdAt: string
   updatedAt: string
+  /** Présent si le backend enrichit le détail après anonymisation RGPD. */
+  anonymiseAt?: string | null
+  dejaAnonymise?: boolean
+}
+
+export interface UsagerAnonymiserRequest {
+  motif: string
+}
+
+export interface UsagerAnonymisation {
+  usagerId: string
+  numero: string
+  anonymiseAt: string | null
+  anonymiseParUserId: string | null
+  motif: string | null
+  dejaAnonymise: boolean
 }
 
 export interface UsagerCreateRequest {
@@ -55,9 +71,21 @@ export interface UsagerUpdateRequest {
   typeDocument?: TypeDocument
 }
 
+export type DoublonMotif =
+  | 'EXACT_NOM_DATE_NATIONALITE'
+  | 'NUMERO_DOCUMENT'
+  | 'PHONETIQUE'
+  | 'FUZZY'
+
+export interface DoublonSimilaire extends UsagerSummary {
+  score?: number
+}
+
 export interface DoublonGroup {
-  similaires: UsagerSummary[]
-  motif: string
+  similaires: DoublonSimilaire[]
+  motif: DoublonMotif | string
+  score?: number
+  seuilApplique?: number
 }
 
 export interface UsagerCreateResponse {
@@ -88,6 +116,8 @@ export interface DoublonParams {
   nom: string
   dateNaissance: string
   nationalite: string
+  prenom?: string
+  numeroDocument?: string
   excludeId?: string
 }
 

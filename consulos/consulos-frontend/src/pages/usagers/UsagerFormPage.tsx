@@ -72,15 +72,19 @@ export function UsagerFormPage() {
   })
 
   const watchedNom = form.watch('nom')
+  const watchedPrenom = form.watch('prenom')
   const watchedDate = form.watch('dateNaissance')
   const watchedNat = form.watch('nationalite')
+  const watchedNumeroDocument = form.watch('numeroDocument')
 
   const doublonsQuery = useDoublons(
-    watchedNom && watchedDate && watchedNat
+    watchedNom || watchedNumeroDocument
       ? {
-          nom: watchedNom,
-          dateNaissance: watchedDate,
-          nationalite: watchedNat,
+          nom: watchedNom ?? '',
+          prenom: watchedPrenom || undefined,
+          dateNaissance: watchedDate ?? '',
+          nationalite: watchedNat ?? '',
+          numeroDocument: watchedNumeroDocument || undefined,
           excludeId: isEdit ? id : undefined,
         }
       : null,
@@ -183,7 +187,7 @@ export function UsagerFormPage() {
       )}
 
       <Form {...form}>
-        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+        <form noValidate onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
           <Card>
             <CardHeader>
               <CardTitle>{t('form.sections.identity')}</CardTitle>

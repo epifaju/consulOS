@@ -62,11 +62,19 @@ management:
       show-details: when_authorized
 
 consulos:
+  usagers:
+    doublons:
+      fuzzy-threshold: ${CONSULOS_USAGERS_DOUBLONS_FUZZY_THRESHOLD:0.85}
   minio:
     endpoint: ${MINIO_ENDPOINT:http://localhost:9000}
     access-key: ${MINIO_ACCESS_KEY:minioadmin}
     secret-key: ${MINIO_SECRET_KEY:minioadmin123}
-    bucket: ${MINIO_BUCKET:consulos}
+    # Aligné sur MinioStorageService.BUCKET_NAME (documents)
+    bucket: ${MINIO_BUCKET:consulos-docs}
+    # SSE-S3 (AES-256) au bootstrap — pas de SSE-C / KMS client
+    sse-enabled: ${MINIO_SSE_ENABLED:true}
+    # Vide = auto (true si profil prod). true force fail-fast ; false force fail-open.
+    sse-fail-fast: ${MINIO_SSE_FAIL_FAST:}
   jwt:
     private-key-path: ${JWT_PRIVATE_KEY_PATH:}
     public-key-path: ${JWT_PUBLIC_KEY_PATH:}
@@ -94,6 +102,30 @@ consulos:
       datapath: ${CONSULOS_OCR_TESSERACT_DATAPATH:tessdata}
       language: ${CONSULOS_OCR_TESSERACT_LANGUAGE:fra+eng}
       dpi: ${CONSULOS_OCR_TESSERACT_DPI:300}
+  ai:
+    enabled: ${CONSULOS_AI_ENABLED:false}
+    provider: ${CONSULOS_AI_PROVIDER:mock}
+    allow-external: ${CONSULOS_AI_ALLOW_EXTERNAL:false}
+    local:
+      base-url: ${CONSULOS_AI_LOCAL_BASE_URL:}
+    http:
+      base-url: ${AI_HTTP_BASE_URL:}
+      api-key: ${AI_HTTP_API_KEY:}
+  partners:
+    enabled: ${CONSULOS_PARTNERS_ENABLED:false}
+    provider: ${CONSULOS_PARTNERS_PROVIDER:stub}
+    ofpra:
+      enabled: ${CONSULOS_PARTNERS_OFPRA_ENABLED:false}
+      base-url: ${PARTNERS_OFPRA_BASE_URL:}
+      api-key: ${PARTNERS_OFPRA_API_KEY:}
+      client-id: ${PARTNERS_OFPRA_CLIENT_ID:}
+      client-secret: ${PARTNERS_OFPRA_CLIENT_SECRET:}
+    dgfip:
+      enabled: ${CONSULOS_PARTNERS_DGFIP_ENABLED:false}
+      base-url: ${PARTNERS_DGFIP_BASE_URL:}
+      api-key: ${PARTNERS_DGFIP_API_KEY:}
+      client-id: ${PARTNERS_DGFIP_CLIENT_ID:}
+      client-secret: ${PARTNERS_DGFIP_CLIENT_SECRET:}
   mail:
     from: ${MAIL_FROM:noreply@consulos.local}
     portal-url: ${CONSULOS_PORTAL_URL:http://localhost:3010/portal/ouvrir?token=}

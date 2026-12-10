@@ -70,6 +70,8 @@
   "journal": {
     "exportExcel": "Exporter Excel",
     "exportExcelPending": "Export en cours...",
+    "exportCsv": "Exporter CSV",
+    "exportCsvPending": "Export CSV en cours...",
     "title": "Journal de caisse",
     "mode": "Mode",
     "count": "Nb transactions",

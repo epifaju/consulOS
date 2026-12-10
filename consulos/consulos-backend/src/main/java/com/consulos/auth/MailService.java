@@ -1,5 +1,6 @@
 package com.consulos.auth;
 
+import com.consulos.logging.SensitiveDataMasker;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
@@ -39,9 +40,9 @@ public class MailService {
                 """.formatted(resetUrlBase, token));
         try {
             mailSender.send(message);
-            log.info("Email de réinitialisation envoyé à {}", email);
+            log.info("Email de réinitialisation envoyé à {}", SensitiveDataMasker.maskEmail(email));
         } catch (Exception ex) {
-            log.warn("Échec envoi email à {}: {}", email, ex.getMessage());
+            log.warn("Échec envoi email à {}: {}", SensitiveDataMasker.maskEmail(email), ex.getMessage());
         }
     }
 }

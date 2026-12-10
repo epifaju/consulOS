@@ -34,14 +34,25 @@
   },
   "roles": {
     "title": "Roles and permissions",
-    "readonly": "Permissions are defined in application code (read-only)."
+    "edit": "Edit the label and permissions of system roles. The code stays frozen.",
+    "save": "Save",
+    "savePending": "Saving…",
+    "saved": "Role saved",
+    "permissions": "Permissions",
+    "libelle": "Label",
+    "code": "Code",
+    "codeFrozen": "The role code is frozen and cannot be changed.",
+    "invalidPermission": "Invalid permissions or label.",
+    "forbidden": "Update forbidden."
   },
   "parametres": {
     "title": "Post settings",
     "tabs": {
       "general": "General",
       "horaires": "Hours",
-      "tarifs": "Fees"
+      "tarifs": "Fees",
+      "conservation": "Retention",
+      "auditRetention": "Audit retention"
     },
     "general": "General information",
     "creneaux": "Time slots",
@@ -52,6 +63,62 @@
       "pays": "Country code",
       "langue": "Default language",
       "devise": "Currency"
+    }
+  },
+  "conservation": {
+    "adminOnly": "Administrators only.",
+    "loading": "Loading…",
+    "noAutoPurgeHint": "Due dates flag documents for review: there is no automatic purge.",
+    "politiquesTitle": "Retention periods by type",
+    "echeancesTitle": "Due items to review",
+    "emptyPolitiques": "No retention policy configured.",
+    "emptyEcheances": "No due items to report.",
+    "saved": "Document retention policy saved",
+    "invalidDuree": "Duration must be an integer between 1 and 600 months.",
+    "echeanceAt": "Due date",
+    "months": "months",
+    "fields": {
+      "dureeMois": "Duration (months)",
+      "actif": "Active"
+    },
+    "documentTypes": {
+      "PASSEPORT": "Passport",
+      "CNI": "National ID card",
+      "TITRE_SEJOUR": "Residence permit",
+      "ACTE_ETAT_CIVIL": "Civil-status record",
+      "JUSTIFICATIF_DOMICILE": "Proof of address",
+      "AUTRE": "Other"
+    }
+  },
+  "auditRetention": {
+    "adminOnly": "Administrators only.",
+    "loading": "Loading…",
+    "appendOnlyHint": "The audit log is append-only: purge only removes entries outside retention, without changing kept rows.",
+    "configTitle": "Retention period",
+    "purgeTitle": "Purge",
+    "runsTitle": "Purge history",
+    "fields": {
+      "retentionYears": "Retention years (1–30)"
+    },
+    "invalidYears": "Enter an integer between 1 and 30.",
+    "saved": "Audit retention saved",
+    "dryRun": "Dry run",
+    "purge": "Purge",
+    "pending": "Running…",
+    "confirmDryRunTitle": "Run a dry-run?",
+    "confirmDryRunBody": "Nothing will be deleted. The system will count how many entries would be purged.",
+    "confirmPurgeTitle": "Confirm purge?",
+    "confirmPurgeBody": "Audit entries outside the retention window will be permanently purged.",
+    "dryRunSuccess": "Dry run: {{count}} entr(y/ies) would be purged",
+    "purgeSuccess": "Purge done: {{count}} entr(y/ies) purged",
+    "emptyRuns": "No purge runs recorded.",
+    "runDryRun": "Dry run",
+    "runPurge": "Purge",
+    "candidatesCount": "candidate(s)",
+    "deletedCount": "purged entr(y/ies)",
+    "triggeredBy": {
+      "ADMIN": "Administrator",
+      "JOB": "Scheduled job"
     }
   },
   "audit": {

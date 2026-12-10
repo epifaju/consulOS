@@ -7,6 +7,8 @@ import com.consulos.document.DocumentMapper;
 import com.consulos.document.DocumentRepository;
 import com.consulos.document.MinioStorageService;
 import com.consulos.document.dto.DocumentDTO;
+import com.consulos.document.version.DocumentVersionMapper;
+import com.consulos.document.version.DocumentVersionRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
@@ -23,6 +25,8 @@ import java.util.UUID;
 public class DocumentReplaceFileService {
 
     private final DocumentRepository documentRepository;
+    private final DocumentVersionRepository documentVersionRepository;
+    private final DocumentVersionMapper documentVersionMapper;
     private final MinioStorageService minioStorageService;
     private final DocumentMapper documentMapper;
 
@@ -43,7 +47,11 @@ public class DocumentReplaceFileService {
                         HttpStatus.NOT_FOUND));
 
         MultipartFile typedFile = InferredContentTypeMultipartFile.withInferredType(file);
-        String previousKey = document.getCheminStockage();
+
+        if (StringUtils.hasText(document.getCheminStockage())) {
+            documentVersionRepository.save(documentVersionMapper.archiveFromHead(document));
+        }
+
         String newKey = minioStorageService.uploadFile(typedFile, organisationId, document.getDossierId());
 
         String originalName = StringUtils.hasText(file.getOriginalFilename())
@@ -54,19 +62,11 @@ public class DocumentReplaceFileService {
         document.setNomOriginal(originalName);
         document.setMimeType(typedFile.getContentType());
         document.setTailleOctets(typedFile.getSize());
-        int nextVersion = document.getVersion() == null ? 1 : document.getVersion() + 1;
-        document.setVersion(nextVersion);
+        int currentVersion = document.getVersion() == null ? 1 : document.getVersion();
+        document.setVersion(currentVersion + 1);
 
         DocumentEntity saved = documentRepository.save(document);
-        if (StringUtils.hasText(previousKey) && !previousKey.equals(newKey)) {
-            try {
-                minioStorageService.deleteFile(previousKey);
-            } catch (RuntimeException ex) {
-                log.warn("Ancien objet MinIO non supprimé document={} clé={}: {}",
-                        documentId, previousKey, ex.getMessage());
-            }
-        }
-        log.info("Fichier document remplacé: {} → {}", documentId, newKey);
+        log.info("Fichier document remplacé (version archivée): {} → {}", documentId, newKey);
         return documentMapper.toDto(saved);
     }
 }

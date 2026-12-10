@@ -1,5 +1,6 @@
 import axios, { type AxiosError, type InternalAxiosRequestConfig } from 'axios'
 import { resolveApiErrorMessage, shouldToastApiError } from '@/lib/apiErrors'
+import { refreshAccessToken } from '@/lib/refreshSession'
 import { toast } from '@/hooks/use-toast'
 import { useAuthStore } from '@/stores/authStore'
 
@@ -81,13 +82,10 @@ apiClient.interceptors.response.use(
     isRefreshing = true
 
     try {
-      const response = await axios.post(
-        '/api/v1/auth/refresh',
-        {},
-        { withCredentials: true },
-      )
-      const newToken = response.data?.data?.accessToken as string
-      useAuthStore.getState().updateToken(newToken)
+      const newToken = await refreshAccessToken()
+      if (!newToken) {
+        throw new Error('refresh')
+      }
       processQueue(newToken)
       originalRequest.headers.Authorization = `Bearer ${newToken}`
       return apiClient(originalRequest)

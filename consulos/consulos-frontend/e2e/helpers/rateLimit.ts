@@ -4,26 +4,16 @@ const REDIS_PASSWORD = process.env.REDIS_PASSWORD ?? 'redis_dev_pass'
 
 /** Supprime les compteurs rate_limit:login:* (5 tentatives / 15 min). */
 export function clearLoginRateLimit(): void {
-  const listCommands = [
-    `docker exec econsulos-redis-1 redis-cli -a ${REDIS_PASSWORD} --no-auth-warning KEYS "rate_limit:login:*"`,
-    `redis-cli -p 6379 -a ${REDIS_PASSWORD} --no-auth-warning KEYS "rate_limit:login:*"`,
+  const commands = [
+    `docker exec econsulos-redis-devport redis-cli -a ${REDIS_PASSWORD} --no-auth-warning EVAL "local k=redis.call('KEYS','rate_limit:login:*'); for i=1,#k do redis.call('DEL',k[i]) end; return #k" 0`,
+    `docker exec econsulos-redis-1 redis-cli -a ${REDIS_PASSWORD} --no-auth-warning EVAL "local k=redis.call('KEYS','rate_limit:login:*'); for i=1,#k do redis.call('DEL',k[i]) end; return #k" 0`,
   ]
-
-  for (const listCmd of listCommands) {
+  for (const command of commands) {
     try {
-      const keys = execSync(listCmd, { encoding: 'utf8', timeout: 10_000 })
-        .split(/\r?\n/)
-        .map((k) => k.trim())
-        .filter((k) => k && !k.startsWith('Warning'))
-      if (keys.length === 0) return
-
-      const delPrefix = listCmd.includes('docker exec')
-        ? `docker exec econsulos-redis-1 redis-cli -a ${REDIS_PASSWORD} --no-auth-warning DEL`
-        : `redis-cli -p 6379 -a ${REDIS_PASSWORD} --no-auth-warning DEL`
-      execSync(`${delPrefix} ${keys.join(' ')}`, { timeout: 10_000, stdio: 'ignore' })
+      execSync(command, { encoding: 'utf8', timeout: 15_000, stdio: 'pipe' })
       return
     } catch {
-      // essayer la commande suivante
+      // conteneur suivant
     }
   }
 }

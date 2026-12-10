@@ -119,8 +119,12 @@ public final class OpenApiOperationCatalog {
                 "Recherche full-text pour autocomplétion (min. 2 caractères).",
                 false);
         put("UsagerController#doublons", "02 — Usagers",
-                "Détecter les doublons",
-                "Retourne les groupes de fiches potentiellement en double.",
+                "Détecter les doublons (GET, déprécié)",
+                "Compatibilité : query params optionnels. Préférer POST /usagers/doublons/search.",
+                false);
+        put("UsagerDoublonSearchController#search", "02 — Usagers",
+                "Rechercher les doublons (POST)",
+                "Body JSON (nom, prenom, dateNaissance, nationalite, numeroDocument, excludeId) — sans PII en query.",
                 false);
         put("UsagerController#dossiers", "02 — Usagers",
                 "Dossiers d'un usager",

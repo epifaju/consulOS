@@ -3,6 +3,7 @@ package com.consulos.notification;
 import com.consulos.auth.entity.UserEntity;
 import com.consulos.common.BusinessException;
 import com.consulos.common.PageResponse;
+import com.consulos.logging.SensitiveDataMasker;
 import com.consulos.notification.dto.NotificationDTO;
 import com.consulos.notification.dto.UnreadCountDTO;
 import lombok.RequiredArgsConstructor;
@@ -132,7 +133,8 @@ public class NotificationService {
         try {
             messagingTemplate.convertAndSendToUser(recipientEmail, "/queue/notifications", dto);
         } catch (Exception ex) {
-            log.debug("Push WS notification ignoré pour {}: {}", recipientEmail, ex.getMessage());
+            log.debug("Push WS notification ignoré pour {}: {}",
+                    SensitiveDataMasker.maskEmail(recipientEmail), ex.getMessage());
         }
     }
 

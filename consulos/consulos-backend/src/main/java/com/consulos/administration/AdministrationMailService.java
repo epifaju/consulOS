@@ -1,5 +1,6 @@
 package com.consulos.administration;
 
+import com.consulos.logging.SensitiveDataMasker;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
@@ -34,9 +35,9 @@ public class AdministrationMailService {
                 """.formatted(temporaryPassword));
         try {
             mailSender.send(message);
-            log.info("Email de bienvenue envoyé à {}", email);
+            log.info("Email de bienvenue envoyé à {}", SensitiveDataMasker.maskEmail(email));
         } catch (Exception ex) {
-            log.warn("Échec envoi email de bienvenue à {}: {}", email, ex.getMessage());
+            log.warn("Échec envoi email de bienvenue à {}: {}", SensitiveDataMasker.maskEmail(email), ex.getMessage());
         }
     }
 }

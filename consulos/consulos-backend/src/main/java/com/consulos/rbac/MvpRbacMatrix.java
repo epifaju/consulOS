@@ -15,7 +15,7 @@ public final class MvpRbacMatrix {
 
     public static final Map<String, List<String>> PERMISSIONS = Map.of(
             "ROLE_ADMIN", List.of(
-                    "usagers:read", "usagers:write", "usagers:delete", "usagers:rgpd-export",
+                    "usagers:read", "usagers:write", "usagers:delete", "usagers:rgpd-export", "usagers:rgpd-anonymise",
                     "dossiers:read", "dossiers:write", "dossiers:validate", "dossiers:assign",
                     "documents:read", "documents:write", "documents:delete",
                     "rendezvous:read", "rendezvous:write",

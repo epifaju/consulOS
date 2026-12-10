@@ -1,7 +1,10 @@
-import { Download } from 'lucide-react'
+import { Download, FileSpreadsheet } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/button'
-import { useExportJournalExcel } from '@/hooks/useEncaissementExports'
+import {
+  useExportJournalCsv,
+  useExportJournalExcel,
+} from '@/hooks/useEncaissementExports'
 import {
   Table,
   TableBody,
@@ -22,21 +25,33 @@ export function JournalCaissePanel({ date }: JournalCaissePanelProps) {
   const { t } = useTranslation('encaissements')
   const journalQuery = useJournalCaisse(date)
   const exportExcel = useExportJournalExcel()
+  const exportCsv = useExportJournalCsv()
   const journal = journalQuery.data
 
   return (
     <Card>
-      <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+      <CardHeader className="flex flex-col gap-3 space-y-0 pb-2 sm:flex-row sm:items-center sm:justify-between">
         <CardTitle className="text-base">{t('journal.title')}</CardTitle>
-        <Button
-          variant="outline"
-          size="sm"
-          disabled={exportExcel.isPending}
-          onClick={() => exportExcel.mutate({ dateDebut: date, dateFin: date })}
-        >
-          <Download className="mr-2 h-4 w-4" />
-          {exportExcel.isPending ? t('journal.exportExcelPending') : t('journal.exportExcel')}
-        </Button>
+        <div className="flex flex-wrap gap-2">
+          <Button
+            variant="outline"
+            size="sm"
+            disabled={exportExcel.isPending}
+            onClick={() => exportExcel.mutate({ dateDebut: date, dateFin: date })}
+          >
+            <FileSpreadsheet className="mr-2 h-4 w-4" />
+            {exportExcel.isPending ? t('journal.exportExcelPending') : t('journal.exportExcel')}
+          </Button>
+          <Button
+            variant="outline"
+            size="sm"
+            disabled={exportCsv.isPending}
+            onClick={() => exportCsv.mutate({ dateDebut: date, dateFin: date })}
+          >
+            <Download className="mr-2 h-4 w-4" />
+            {exportCsv.isPending ? t('journal.exportCsvPending') : t('journal.exportCsv')}
+          </Button>
+        </div>
       </CardHeader>
       <CardContent>
         {journalQuery.isLoading && (

@@ -4,11 +4,23 @@ import {
   canAccessNav,
   canAccessReseau,
   canAssignDossierAgent,
+  canCallFileTicket,
+  canCancelFileTicket,
+  canCreateFileTicket,
   canDeleteUsagers,
+  canDownloadDocumentVersion,
   canExportUsagerFichePdf,
   canExportUsagerRgpd,
+  canListDocumentVersions,
+  canPrioritizeFileTicket,
+  canRestoreDocumentVersion,
+  canUseAiAssist,
+  canUsePartners,
+  canViewAiStatus,
   canViewDashboardRecettes,
   canViewDashboardSupervision,
+  canViewFileAttente,
+  canViewPartnersStatus,
   canWriteUsagers,
   type NavPath,
 } from '@/utils/rolePermissions'
@@ -55,6 +67,7 @@ describe('rolePermissions', () => {
   it('exposes nav matrix for staff roles', () => {
     const paths: NavPath[] = [
       '/',
+      '/accueil',
       '/usagers',
       '/dossiers',
       '/rendezvous',
@@ -65,6 +78,8 @@ describe('rolePermissions', () => {
       '/administration',
     ]
     expect(canAccessNav('/', 'ROLE_ACCUEIL')).toBe(true)
+    expect(canAccessNav('/accueil', 'ROLE_ACCUEIL')).toBe(true)
+    expect(canAccessNav('/accueil', 'ROLE_CAISSIER')).toBe(false)
     expect(canAccessNav('/caisse', 'ROLE_ACCUEIL')).toBe(false)
     expect(canAccessNav('/reporting', 'ROLE_SUPERVISEUR')).toBe(true)
     expect(canAccessNav('/regional', 'ROLE_ADMIN_RESEAU')).toBe(true)
@@ -74,8 +89,39 @@ describe('rolePermissions', () => {
     }
   })
 
+  it('gates file d’attente actions by role', () => {
+    expect(canViewFileAttente('ROLE_ACCUEIL')).toBe(true)
+    expect(canCreateFileTicket('ROLE_ACCUEIL')).toBe(true)
+    expect(canCancelFileTicket('ROLE_ACCUEIL')).toBe(true)
+    expect(canCallFileTicket('ROLE_ACCUEIL')).toBe(false)
+    expect(canCallFileTicket('ROLE_AGENT')).toBe(true)
+    expect(canPrioritizeFileTicket('ROLE_SUPERVISEUR')).toBe(true)
+    expect(canPrioritizeFileTicket('ROLE_AGENT')).toBe(false)
+    expect(canViewFileAttente('ROLE_CAISSIER')).toBe(false)
+  })
+
   it('allows dossier assignment for agent/superviseur/admin', () => {
     expect(canAssignDossierAgent('ROLE_AGENT')).toBe(true)
     expect(canAssignDossierAgent('ROLE_CAISSIER')).toBe(false)
+  })
+
+  it('gates document version list/restore/download by role', () => {
+    expect(canListDocumentVersions('ROLE_AGENT')).toBe(true)
+    expect(canRestoreDocumentVersion('ROLE_SUPERVISEUR')).toBe(true)
+    expect(canListDocumentVersions('ROLE_CAISSIER')).toBe(false)
+    expect(canRestoreDocumentVersion('ROLE_CAISSIER')).toBe(false)
+    expect(canDownloadDocumentVersion('ROLE_CAISSIER')).toBe(true)
+    expect(canDownloadDocumentVersion('ROLE_ACCUEIL')).toBe(false)
+  })
+
+  it('gates partners and AI assist by AGENT+', () => {
+    expect(canUsePartners('ROLE_AGENT')).toBe(true)
+    expect(canUseAiAssist('ROLE_SUPERVISEUR')).toBe(true)
+    expect(canUsePartners('ROLE_CAISSIER')).toBe(false)
+    expect(canUseAiAssist('ROLE_ACCUEIL')).toBe(false)
+    expect(canViewPartnersStatus('ROLE_ADMIN')).toBe(true)
+    expect(canViewAiStatus('ROLE_SUPERVISEUR')).toBe(true)
+    expect(canViewPartnersStatus('ROLE_AGENT')).toBe(false)
+    expect(canViewAiStatus('ROLE_AGENT')).toBe(false)
   })
 })

@@ -26,6 +26,8 @@ import java.util.UUID;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.Mockito.lenient;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -82,6 +84,9 @@ class DocumentServiceTest {
         documentEntity.setActif(true);
         documentEntity.setCreatedAt(OffsetDateTime.parse("2026-09-09T10:00:00Z"));
         documentEntity.setCreatedBy(uploaderUserId);
+
+        lenient().when(minioStorageService.sanitizeFilename(anyString()))
+                .thenAnswer(invocation -> invocation.getArgument(0));
 
         documentDTO = new DocumentDTO(
                 documentId,

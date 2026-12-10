@@ -5,6 +5,7 @@ import type {
   DocumentListItem,
   DocumentListParams,
   DocumentUploadParams,
+  DocumentVersion,
   DownloadUrl,
   PageResponse,
   StatutControleUpdate,
@@ -60,6 +61,19 @@ export const documentService = {
     apiClient.put<ApiResponse<DocumentItem>>(`/documents/${id}/statut-controle`, dto),
 
   delete: (id: string) => apiClient.delete(`/documents/${id}`),
+
+  listVersions: (id: string) =>
+    apiClient.get<ApiResponse<DocumentVersion[]>>(`/documents/${id}/versions`),
+
+  getVersionDownloadUrl: (id: string, versionNumber: number) =>
+    apiClient.get<ApiResponse<DownloadUrl>>(
+      `/documents/${id}/versions/${versionNumber}/download-url`,
+    ),
+
+  restoreVersion: (id: string, versionNumber: number) =>
+    apiClient.post<ApiResponse<DocumentItem>>(
+      `/documents/${id}/versions/${versionNumber}/restore`,
+    ),
 }
 
 function withInferredMime(file: File): File {

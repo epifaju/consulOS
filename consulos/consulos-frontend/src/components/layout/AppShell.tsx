@@ -1,12 +1,14 @@
 import { useState } from 'react'
-import { Link, Outlet, useLocation } from 'react-router-dom'
+import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
+import { authService } from '@/services/authService'
 import {
   BarChart3,
   Calendar,
   FileText,
   FolderOpen,
   LayoutDashboard,
+  ListOrdered,
   Menu,
   Network,
   Settings,
@@ -18,6 +20,7 @@ import { cn } from '@/lib/utils'
 import { useAuthStore } from '@/stores/authStore'
 import { canAccessNav, type NavPath } from '@/utils/rolePermissions'
 import { NotificationBell } from '@/components/notifications/NotificationBell'
+import { OfflineBanner } from '@/components/layout/OfflineBanner'
 import { Button } from '@/components/ui/button'
 import { Separator } from '@/components/ui/separator'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
@@ -31,6 +34,7 @@ import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet'
 
 const navItems: { to: NavPath; labelKey: string; icon: typeof LayoutDashboard }[] = [
   { to: '/', labelKey: 'nav.dashboard', icon: LayoutDashboard },
+  { to: '/accueil', labelKey: 'nav.accueil', icon: ListOrdered },
   { to: '/usagers', labelKey: 'nav.usagers', icon: Users },
   { to: '/dossiers', labelKey: 'nav.dossiers', icon: FolderOpen },
   { to: '/rendezvous', labelKey: 'nav.rendezvous', icon: Calendar },
@@ -89,10 +93,20 @@ function Breadcrumb() {
 }
 
 export function AppShell() {
-  const { t } = useTranslation('common')
+  const { t, i18n } = useTranslation('common')
+  const navigate = useNavigate()
   const user = useAuthStore((state) => state.user)
   const logout = useAuthStore((state) => state.logout)
   const [mobileOpen, setMobileOpen] = useState(false)
+
+  const handleLogout = () => {
+    void authService.logout().finally(() => {
+      logout()
+      navigate('/login', { replace: true })
+    })
+  }
+
+  const currentLang = (i18n.resolvedLanguage ?? 'fr').slice(0, 2)
 
   const initials = user
     ? `${user.prenom.charAt(0)}${user.nom.charAt(0)}`.toUpperCase()
@@ -113,7 +127,7 @@ export function AppShell() {
           <div className="flex items-center gap-3">
             <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
               <SheetTrigger asChild>
-                <Button variant="ghost" size="icon" className="lg:hidden">
+                <Button variant="ghost" size="icon" className="lg:hidden" aria-label={t('openMenu')} data-testid="nav-open-menu">
                   <Menu className="h-5 w-5" />
                 </Button>
               </SheetTrigger>
@@ -132,11 +146,29 @@ export function AppShell() {
           </div>
 
           <div className="flex items-center gap-2">
+            <label className="sr-only" htmlFor="app-lang">
+              {t('language')}
+            </label>
+            <select
+              id="app-lang"
+              data-testid="app-lang"
+              className="rounded-md border bg-white px-2 py-1 text-sm"
+              value={currentLang === 'en' || currentLang === 'pt' ? currentLang : 'fr'}
+              onChange={(event) => {
+                const lang = event.target.value
+                void i18n.changeLanguage(lang)
+                localStorage.setItem('consulos-lang', lang)
+              }}
+            >
+              <option value="fr">FR</option>
+              <option value="en">EN</option>
+              <option value="pt">PT</option>
+            </select>
             <NotificationBell />
 
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="ghost" className="flex items-center gap-2 px-2">
+                <Button variant="ghost" className="flex items-center gap-2 px-2" data-testid="user-menu">
                   <Avatar className="h-8 w-8">
                     <AvatarFallback className="bg-primary-lighter text-primary text-xs">
                       {initials}
@@ -148,7 +180,7 @@ export function AppShell() {
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
-                <DropdownMenuItem onClick={() => logout()}>
+                <DropdownMenuItem onClick={handleLogout} data-testid="logout">
                   {t('logout')}
                 </DropdownMenuItem>
               </DropdownMenuContent>
@@ -156,6 +188,7 @@ export function AppShell() {
           </div>
         </header>
 
+        <OfflineBanner />
         <main className="flex-1 p-4 md:p-6 lg:p-8">
           <Outlet />
         </main>

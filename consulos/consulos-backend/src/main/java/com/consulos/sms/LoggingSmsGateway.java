@@ -1,5 +1,6 @@
 package com.consulos.sms;
 
+import com.consulos.logging.SensitiveDataMasker;
 import lombok.extern.slf4j.Slf4j;
 
 import java.util.UUID;
@@ -18,7 +19,7 @@ public class LoggingSmsGateway implements SmsGateway {
     @Override
     public SmsSendResult send(String toE164, String body) {
         String ref = "log-" + UUID.randomUUID().toString().substring(0, 8);
-        log.info("[SMS-LOG] to={} ref={} body={}", toE164, ref, body);
+        log.info("[SMS-LOG] to={} ref={} body={}", SensitiveDataMasker.maskPhone(toE164), ref, body);
         return SmsSendResult.ok(ref);
     }
 }

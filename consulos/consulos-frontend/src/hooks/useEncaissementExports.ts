@@ -14,3 +14,16 @@ export function useExportJournalExcel() {
     },
   })
 }
+
+export function useExportJournalCsv() {
+  return useMutation({
+    mutationFn: async ({ dateDebut, dateFin }: { dateDebut: string; dateFin?: string }) => {
+      const response = await encaissementService.exportCsv(dateDebut, dateFin)
+      const filename = parseFilenameFromDisposition(
+        response.headers['content-disposition'] as string | undefined,
+        `journal-caisse-${dateDebut}.csv`,
+      )
+      downloadBlob(response.data, filename)
+    },
+  })
+}

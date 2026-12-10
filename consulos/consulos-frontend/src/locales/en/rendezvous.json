@@ -7,6 +7,8 @@
   },
   "actions": {
     "new": "New appointment",
+    "prevWeek": "Previous week",
+    "nextWeek": "Next week",
     "addSlot": "Add appointment",
     "present": "Present",
     "absent": "Absent",

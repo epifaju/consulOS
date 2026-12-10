@@ -1,6 +1,7 @@
 package com.consulos.administration;
 
 import com.consulos.administration.dto.UserAdminDTO;
+import com.consulos.administration.roles.AdminRoleUpdateService;
 import com.consulos.common.PageResponse;
 import com.consulos.testsupport.ConsulosWebMvcTest;
 import com.consulos.testsupport.WithConsulosUser;
@@ -30,6 +31,9 @@ class AdminControllerWebMvcTest {
 
     @MockBean
     private AdminRoleService adminRoleService;
+
+    @MockBean
+    private AdminRoleUpdateService adminRoleUpdateService;
 
     @MockBean
     private OrganisationService organisationService;

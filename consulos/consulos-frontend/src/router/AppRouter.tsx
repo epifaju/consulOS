@@ -3,6 +3,11 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { AppShell } from '@/components/layout/AppShell'
 import { ProtectedRoute } from '@/router/ProtectedRoute'
+import { RBAC_NAV } from '@/utils/rbacMatrix'
+
+function navRoles(path: keyof typeof RBAC_NAV): string[] {
+  return [...RBAC_NAV[path]]
+}
 
 const PortalAccessPage = lazy(() => import('@/pages/portal/PortalAccessPage'))
 const PortalOuvrirPage = lazy(() => import('@/pages/portal/PortalOuvrirPage'))
@@ -11,6 +16,8 @@ const LoginPage = lazy(() => import('@/pages/auth/LoginPage'))
 const ForgotPasswordPage = lazy(() => import('@/pages/auth/ForgotPasswordPage'))
 const ResetPasswordPage = lazy(() => import('@/pages/auth/ResetPasswordPage'))
 const DashboardPage = lazy(() => import('@/pages/dashboard/DashboardPage'))
+const AccueilPage = lazy(() => import('@/pages/accueil/AccueilPage'))
+const FilePage = lazy(() => import('@/pages/accueil/FilePage'))
 const UsagersPage = lazy(() => import('@/pages/usagers/UsagersPage'))
 const UsagerDetailPage = lazy(() => import('@/pages/usagers/UsagerDetailPage'))
 const UsagerFormPage = lazy(() => import('@/pages/usagers/UsagerFormPage'))
@@ -53,29 +60,41 @@ export function AppRouter() {
           <Route element={<ProtectedRoute />}>
             <Route element={<AppShell />}>
               <Route index element={<DashboardPage />} />
-              <Route path="usagers" element={<UsagersPage />} />
+              <Route element={<ProtectedRoute roles={navRoles('/accueil')} />}>
+                <Route path="accueil" element={<AccueilPage />} />
+                <Route path="accueil/file" element={<FilePage />} />
+              </Route>
               <Route element={<ProtectedRoute roles={['ROLE_AGENT', 'ROLE_ADMIN']} />}>
                 <Route path="usagers/new" element={<UsagerFormPage />} />
                 <Route path="usagers/:id/edit" element={<UsagerFormPage />} />
               </Route>
-              <Route path="usagers/:id" element={<UsagerDetailPage />} />
-              <Route path="dossiers" element={<DossiersPage />} />
-              <Route path="dossiers/new" element={<DossierCreatePage />} />
-              <Route path="dossiers/:id" element={<DossierDetailPage />} />
-              <Route path="rendezvous" element={<AgendaPage />} />
-              <Route path="documents" element={<DocumentsPage />} />
-              <Route path="caisse" element={<CaissePage />} />
-              <Route path="caisse/paiement-en-ligne" element={<PaiementEnLignePage />} />
-              <Route path="caisse/recu/:id" element={<RecuPage />} />
-              <Route path="reporting" element={<ReportingPage />} />
-              <Route
-                element={
-                  <ProtectedRoute roles={['ROLE_ADMIN_RESEAU', 'ROLE_ADMIN', 'ROLE_SUPERVISEUR']} />
-                }
-              >
+              <Route element={<ProtectedRoute roles={navRoles('/usagers')} />}>
+                <Route path="usagers" element={<UsagersPage />} />
+                <Route path="usagers/:id" element={<UsagerDetailPage />} />
+              </Route>
+              <Route element={<ProtectedRoute roles={navRoles('/dossiers')} />}>
+                <Route path="dossiers" element={<DossiersPage />} />
+                <Route path="dossiers/new" element={<DossierCreatePage />} />
+                <Route path="dossiers/:id" element={<DossierDetailPage />} />
+              </Route>
+              <Route element={<ProtectedRoute roles={navRoles('/rendezvous')} />}>
+                <Route path="rendezvous" element={<AgendaPage />} />
+              </Route>
+              <Route element={<ProtectedRoute roles={navRoles('/documents')} />}>
+                <Route path="documents" element={<DocumentsPage />} />
+              </Route>
+              <Route element={<ProtectedRoute roles={navRoles('/caisse')} />}>
+                <Route path="caisse" element={<CaissePage />} />
+                <Route path="caisse/paiement-en-ligne" element={<PaiementEnLignePage />} />
+                <Route path="caisse/recu/:id" element={<RecuPage />} />
+              </Route>
+              <Route element={<ProtectedRoute roles={navRoles('/reporting')} />}>
+                <Route path="reporting" element={<ReportingPage />} />
+              </Route>
+              <Route element={<ProtectedRoute roles={navRoles('/regional')} />}>
                 <Route path="regional" element={<RegionalDashboardPage />} />
               </Route>
-              <Route element={<ProtectedRoute roles={['ROLE_ADMIN']} />}>
+              <Route element={<ProtectedRoute roles={navRoles('/administration')} />}>
                 <Route path="administration" element={<AdminLayout />}>
                   <Route index element={<Navigate to="users" replace />} />
                   <Route path="users" element={<UsersPage />} />

@@ -34,14 +34,25 @@
   },
   "roles": {
     "title": "Funções e permissões",
-    "readonly": "As permissões são definidas no código da aplicação (somente leitura)."
+    "edit": "Edite o rótulo e as permissões das funções de sistema. O código permanece fixo.",
+    "save": "Guardar",
+    "savePending": "A guardar…",
+    "saved": "Função guardada",
+    "permissions": "Permissões",
+    "libelle": "Rótulo",
+    "code": "Código",
+    "codeFrozen": "O código da função é fixo e não pode ser alterado.",
+    "invalidPermission": "Permissões ou rótulo inválidos.",
+    "forbidden": "Atualização proibida."
   },
   "parametres": {
     "title": "Parâmetros do posto",
     "tabs": {
       "general": "Geral",
       "horaires": "Horários",
-      "tarifs": "Tarifas"
+      "tarifs": "Tarifas",
+      "conservation": "Conservação",
+      "auditRetention": "Retenção de auditoria"
     },
     "general": "Informações gerais",
     "creneaux": "Horários",
@@ -52,6 +63,62 @@
       "pays": "Código do país",
       "langue": "Idioma padrão",
       "devise": "Moeda"
+    }
+  },
+  "conservation": {
+    "adminOnly": "Reservado a administradores.",
+    "loading": "A carregar…",
+    "noAutoPurgeHint": "As datas limite assinalam documentos a rever: não há purge automático.",
+    "politiquesTitle": "Prazos de conservação por tipo",
+    "echeancesTitle": "Prazos a assinalar",
+    "emptyPolitiques": "Nenhuma política configurada.",
+    "emptyEcheances": "Nenhum prazo a assinalar.",
+    "saved": "Política de conservação guardada",
+    "invalidDuree": "A duração deve ser um inteiro entre 1 e 600 meses.",
+    "echeanceAt": "Prazo",
+    "months": "meses",
+    "fields": {
+      "dureeMois": "Duração (meses)",
+      "actif": "Ativo"
+    },
+    "documentTypes": {
+      "PASSEPORT": "Passaporte",
+      "CNI": "Cartão de identidade",
+      "TITRE_SEJOUR": "Título de residência",
+      "ACTE_ETAT_CIVIL": "Assento de estado civil",
+      "JUSTIFICATIF_DOMICILE": "Comprovativo de domicílio",
+      "AUTRE": "Outro"
+    }
+  },
+  "auditRetention": {
+    "adminOnly": "Reservado a administradores.",
+    "loading": "A carregar…",
+    "appendOnlyHint": "O registo de auditoria é append-only: a purge remove apenas entradas fora da retenção, sem alterar as linhas mantidas.",
+    "configTitle": "Prazo de retenção",
+    "purgeTitle": "Purge",
+    "runsTitle": "Histórico de purges",
+    "fields": {
+      "retentionYears": "Anos de retenção (1–30)"
+    },
+    "invalidYears": "Indique um inteiro entre 1 e 30.",
+    "saved": "Retenção de auditoria guardada",
+    "dryRun": "Simulação (dry-run)",
+    "purge": "Purgar",
+    "pending": "Em curso…",
+    "confirmDryRunTitle": "Executar simulação?",
+    "confirmDryRunBody": "Nenhuma eliminação real. O sistema calcula quantas entradas seriam purgadas.",
+    "confirmPurgeTitle": "Confirmar a purge?",
+    "confirmPurgeBody": "As entradas de auditoria fora do período de retenção serão purgadas definitivamente.",
+    "dryRunSuccess": "Simulação: {{count}} entrada(s) seriam purgadas",
+    "purgeSuccess": "Purge concluída: {{count}} entrada(s) purgada(s)",
+    "emptyRuns": "Nenhum run de purge registado.",
+    "runDryRun": "Simulação",
+    "runPurge": "Purge",
+    "candidatesCount": "candidato(s)",
+    "deletedCount": "entrada(s) purgada(s)",
+    "triggeredBy": {
+      "ADMIN": "Administrador",
+      "JOB": "Tarefa agendada"
     }
   },
   "audit": {

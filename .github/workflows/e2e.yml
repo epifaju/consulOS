@@ -1,0 +1,102 @@
+name: e2e
+
+on:
+  pull_request:
+  schedule:
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+
+jobs:
+  smoke:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: consulos/consulos-frontend/package-lock.json
+      - name: Infra
+        run: docker compose up -d postgres redis minio mailhog
+      - name: Backend
+        working-directory: consulos/consulos-backend
+        run: |
+          mvn -q -DskipTests package
+          nohup java -jar target/*.jar --spring.profiles.active=dev > backend.log 2>&1 &
+          for i in $(seq 1 60); do curl -sf http://127.0.0.1:8082/api/v1/actuator/health && break; sleep 5; done
+        env:
+          SERVER_PORT: '8082'
+          POSTGRES_URL: jdbc:postgresql://127.0.0.1:5433/consulos_dev
+          REDIS_PORT: '6379'
+          MINIO_ENDPOINT: http://127.0.0.1:9000
+      - name: Install
+        working-directory: consulos/consulos-frontend
+        run: npm ci && npx playwright install --with-deps chromium
+      - name: Smoke
+        working-directory: consulos/consulos-frontend
+        run: npm run e2e:smoke
+        env:
+          CI: 'true'
+          PGPORT: '5433'
+          E2E_API_URL: http://127.0.0.1:8082/api/v1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e2e-smoke
+          path: |
+            consulos/consulos-frontend/e2e/report
+            consulos/consulos-frontend/e2e/results
+            consulos/consulos-frontend/e2e/test-results
+
+  nightly:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: consulos/consulos-frontend/package-lock.json
+      - run: docker compose up -d postgres redis minio mailhog
+      - name: Backend
+        working-directory: consulos/consulos-backend
+        run: |
+          mvn -q -DskipTests package
+          nohup java -jar target/*.jar --spring.profiles.active=dev > backend.log 2>&1 &
+          for i in $(seq 1 60); do curl -sf http://127.0.0.1:8082/api/v1/actuator/health && break; sleep 5; done
+        env:
+          SERVER_PORT: '8082'
+          POSTGRES_URL: jdbc:postgresql://127.0.0.1:5433/consulos_dev
+      - name: Install
+        working-directory: consulos/consulos-frontend
+        run: npm ci && npx playwright install --with-deps chromium
+      - name: Shard
+        working-directory: consulos/consulos-frontend
+        run: npx playwright test -c e2e/playwright.config.ts --project=chromium --shard=${{ matrix.shard }}/4
+        env:
+          CI: 'true'
+          PGPORT: '5433'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e2e-shard-${{ matrix.shard }}
+          path: |
+            consulos/consulos-frontend/e2e/report
+            consulos/consulos-frontend/e2e/results
+            consulos/consulos-frontend/e2e/test-results

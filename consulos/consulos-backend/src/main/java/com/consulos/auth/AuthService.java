@@ -71,11 +71,10 @@ public class AuthService {
         UUID userId = authCookieHelper.getUserId(request)
                 .orElseThrow(() -> new BusinessException("INVALID_REFRESH_TOKEN", "Identifiant utilisateur manquant", HttpStatus.UNAUTHORIZED));
 
-        if (!refreshTokenService.validateRefreshToken(userId, refreshToken)) {
+        String newRefreshToken = refreshTokenService.rotateRefreshToken(userId, refreshToken);
+        if (newRefreshToken == null) {
             throw new BusinessException("INVALID_REFRESH_TOKEN", "Refresh token invalide", HttpStatus.UNAUTHORIZED);
         }
-
-        String newRefreshToken = refreshTokenService.rotateRefreshToken(userId);
         authCookieHelper.setRefreshCookies(response, userId, newRefreshToken);
 
         ConsulosUserDetails userDetails = userDetailsService.loadUserById(userId);
@@ -85,7 +84,9 @@ public class AuthService {
     }
 
     public void logout(HttpServletRequest request, HttpServletResponse response) {
-        authCookieHelper.getUserId(request).ifPresent(refreshTokenService::revokeRefreshToken);
+        authCookieHelper.getUserId(request).ifPresent(userId ->
+                authCookieHelper.getRefreshToken(request)
+                        .ifPresent(token -> refreshTokenService.revokeRefreshToken(userId, token)));
         authCookieHelper.clearRefreshCookies(response);
     }
 

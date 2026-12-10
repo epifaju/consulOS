@@ -81,8 +81,7 @@ class AuthServiceSessionTest {
     void refresh_shouldRotateTokenAndReturnNewAccessToken() {
         when(authCookieHelper.getRefreshToken(request)).thenReturn(Optional.of("old-refresh"));
         when(authCookieHelper.getUserId(request)).thenReturn(Optional.of(userId));
-        when(refreshTokenService.validateRefreshToken(userId, "old-refresh")).thenReturn(true);
-        when(refreshTokenService.rotateRefreshToken(userId)).thenReturn("new-refresh");
+        when(refreshTokenService.rotateRefreshToken(userId, "old-refresh")).thenReturn("new-refresh");
         when(userDetailsService.loadUserById(userId)).thenReturn(userDetails);
         when(jwtService.generateAccessToken(userDetails, userDetails.getOrganisationId()))
                 .thenReturn("new-access");
@@ -121,23 +120,22 @@ class AuthServiceSessionTest {
     void refresh_whenStoredTokenInvalid_shouldThrowUnauthorized() {
         when(authCookieHelper.getRefreshToken(request)).thenReturn(Optional.of("old-refresh"));
         when(authCookieHelper.getUserId(request)).thenReturn(Optional.of(userId));
-        when(refreshTokenService.validateRefreshToken(userId, "old-refresh")).thenReturn(false);
+        when(refreshTokenService.rotateRefreshToken(userId, "old-refresh")).thenReturn(null);
 
         assertThatThrownBy(() -> authService.refresh(request, response))
                 .isInstanceOf(BusinessException.class)
                 .satisfies(ex -> assertThat(((BusinessException) ex).getErrorCode())
                         .isEqualTo("INVALID_REFRESH_TOKEN"));
-
-        verify(refreshTokenService, never()).rotateRefreshToken(userId);
     }
 
     @Test
     void logout_shouldRevokeRefreshTokenAndClearCookies() {
         when(authCookieHelper.getUserId(request)).thenReturn(Optional.of(userId));
+        when(authCookieHelper.getRefreshToken(request)).thenReturn(Optional.of("old-refresh"));
 
         authService.logout(request, response);
 
-        verify(refreshTokenService).revokeRefreshToken(userId);
+        verify(refreshTokenService).revokeRefreshToken(userId, "old-refresh");
         verify(authCookieHelper).clearRefreshCookies(response);
     }
 
@@ -147,7 +145,7 @@ class AuthServiceSessionTest {
 
         authService.logout(request, response);
 
-        verify(refreshTokenService, never()).revokeRefreshToken(userId);
+        verify(refreshTokenService, never()).revokeRefreshToken(org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.any());
         verify(authCookieHelper).clearRefreshCookies(response);
     }
 }

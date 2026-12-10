@@ -135,7 +135,14 @@ public class MinioStorageService {
         }
     }
 
-    private String sanitizeFilename(String filename) {
-        return filename.replaceAll("[^a-zA-Z0-9._-]", "_");
+    public String sanitizeFilename(String filename) {
+        String normalized = filename.replace('\\', '/');
+        int slash = normalized.lastIndexOf('/');
+        String base = slash >= 0 ? normalized.substring(slash + 1) : normalized;
+        String cleaned = base.replaceAll("[^a-zA-Z0-9._-]", "_");
+        if (cleaned.isBlank() || ".".equals(cleaned) || "..".equals(cleaned)) {
+            return "document";
+        }
+        return cleaned;
     }
 }

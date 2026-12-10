@@ -1,0 +1,40 @@
+{
+  "title": "Assistência IA",
+  "disclaimer": {
+    "assistiveOnly": "Ajuda à redação apenas; nenhuma decisão automática."
+  },
+  "status": {
+    "label": "Estado da IA",
+    "enabled": "Ativada",
+    "disabled": "Desativada",
+    "provider": "Fornecedor: {{provider}}",
+    "unavailable": "Assistência IA indisponível (flag desativada ou não implantada)."
+  },
+  "actions": {
+    "summary": "Resumir o processo",
+    "commentSuggestion": "Sugerir um comentário",
+    "draftHelp": "Ajuda à redação",
+    "insert": "Inserir",
+    "pending": "A gerar…"
+  },
+  "fields": {
+    "intent": "Intenção (opcional)",
+    "intentPlaceholder": "Ex. pedir um documento em falta",
+    "draft": "Rascunho",
+    "draftPlaceholder": "Texto a reformular…",
+    "instruction": "Instrução (opcional)",
+    "instructionPlaceholder": "Ex. mais conciso, tom profissional"
+  },
+  "result": {
+    "empty": "Ainda não há texto gerado.",
+    "inserted": "Sugestão inserida nos comentários."
+  },
+  "errors": {
+    "disabled": "A assistência IA está desativada.",
+    "externalBlocked": "Chamada externa de IA bloqueada (AI_EXTERNAL_BLOCKED).",
+    "decisionForbidden": "Pedido de decisão proibido (AI_DECISION_FORBIDDEN).",
+    "providerError": "Erro do fornecedor de IA.",
+    "generic": "A assistência IA falhou.",
+    "insertFailed": "Não foi possível inserir o comentário."
+  }
+}

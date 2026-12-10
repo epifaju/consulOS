@@ -1,0 +1,48 @@
+{
+  "title": "Parceiros",
+  "disclaimer": {
+    "manualOnly": "Resultado informativo; nenhuma decisão automática. O agente continua o único decisor."
+  },
+  "status": {
+    "label": "Estado da integração",
+    "enabled": "Ativado",
+    "disabled": "Desativado",
+    "provider": "Fornecedor: {{provider}}",
+    "ofpra": "OFPRA: {{state}}",
+    "dgfip": "DGFiP: {{state}}",
+    "unavailable": "Integrações de parceiros indisponíveis (flag desativada ou não implantada)."
+  },
+  "ofpra": {
+    "consult": "Consulta OFPRA"
+  },
+  "dgfip": {
+    "consult": "Consulta DGFiP"
+  },
+  "exchanges": {
+    "title": "Histórico de trocas",
+    "empty": "Nenhuma troca de parceiro para este processo.",
+    "loading": "A carregar trocas…",
+    "partner": "Parceiro",
+    "result": "Resultado"
+  },
+  "exchange": {
+    "status": {
+      "PENDING": "Em curso",
+      "FOUND": "Encontrado",
+      "NOT_FOUND": "Não encontrado",
+      "UNKNOWN": "Desconhecido",
+      "ERROR": "Erro",
+      "TIMEOUT": "Tempo esgotado"
+    }
+  },
+  "errors": {
+    "disabled": "As integrações de parceiros estão desativadas.",
+    "misconfigured": "Configuração do parceiro incompleta.",
+    "timeout": "Tempo de espera do parceiro esgotado.",
+    "upstream": "Erro do lado do parceiro.",
+    "generic": "A consulta ao parceiro falhou."
+  },
+  "actions": {
+    "pending": "Consulta em curso…"
+  }
+}

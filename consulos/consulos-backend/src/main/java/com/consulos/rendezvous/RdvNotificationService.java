@@ -3,6 +3,7 @@ package com.consulos.rendezvous;
 import com.consulos.auth.repository.OrganisationRepository;
 import com.consulos.dossier.TypeServiceEntity;
 import com.consulos.dossier.TypeServiceRepository;
+import com.consulos.logging.SensitiveDataMasker;
 import com.consulos.usager.UsagerEntity;
 import com.consulos.usager.UsagerRepository;
 import lombok.RequiredArgsConstructor;
@@ -157,9 +158,9 @@ public class RdvNotificationService {
             helper.setSubject(subject);
             helper.setText(html, true);
             mailSender.send(message);
-            log.info("Email HTML envoyé à {}", to);
+            log.info("Email HTML envoyé à {}", SensitiveDataMasker.maskEmail(to));
         } catch (Exception ex) {
-            log.warn("Échec envoi email à {}: {}", to, ex.getMessage());
+            log.warn("Échec envoi email à {}: {}", SensitiveDataMasker.maskEmail(to), ex.getMessage());
         }
     }
 
@@ -172,9 +173,9 @@ public class RdvNotificationService {
             helper.setSubject(subject);
             helper.setText(body, false);
             mailSender.send(message);
-            log.info("Email envoyé à {}", to);
+            log.info("Email envoyé à {}", SensitiveDataMasker.maskEmail(to));
         } catch (Exception ex) {
-            log.warn("Échec envoi email à {}: {}", to, ex.getMessage());
+            log.warn("Échec envoi email à {}: {}", SensitiveDataMasker.maskEmail(to), ex.getMessage());
         }
     }
 }

@@ -1,0 +1,40 @@
+{
+  "title": "Assistance IA",
+  "disclaimer": {
+    "assistiveOnly": "Aide à la rédaction uniquement ; aucune décision automatique."
+  },
+  "status": {
+    "label": "Statut IA",
+    "enabled": "Activée",
+    "disabled": "Désactivée",
+    "provider": "Fournisseur : {{provider}}",
+    "unavailable": "Assistance IA indisponible (flag désactivé ou non déployé)."
+  },
+  "actions": {
+    "summary": "Résumer le dossier",
+    "commentSuggestion": "Suggérer un commentaire",
+    "draftHelp": "Aide à la rédaction",
+    "insert": "Insérer",
+    "pending": "Génération…"
+  },
+  "fields": {
+    "intent": "Intention (optionnel)",
+    "intentPlaceholder": "Ex. demander une pièce manquante",
+    "draft": "Brouillon",
+    "draftPlaceholder": "Texte à reformuler…",
+    "instruction": "Consigne (optionnel)",
+    "instructionPlaceholder": "Ex. plus concis, ton professionnel"
+  },
+  "result": {
+    "empty": "Aucun texte généré pour l’instant.",
+    "inserted": "Suggestion insérée dans les commentaires."
+  },
+  "errors": {
+    "disabled": "L’assistance IA est désactivée.",
+    "externalBlocked": "Appel externe IA bloqué (AI_EXTERNAL_BLOCKED).",
+    "decisionForbidden": "Demande de décision interdite (AI_DECISION_FORBIDDEN).",
+    "providerError": "Erreur du fournisseur IA.",
+    "generic": "L’assistance IA a échoué.",
+    "insertFailed": "Impossible d’insérer le commentaire."
+  }
+}

@@ -14,12 +14,25 @@ const { authState, logout } = vi.hoisted(() => {
   return { authState, logout }
 })
 
-vi.mock('@/stores/authStore', () => ({
-  useAuthStore: (selector: (s: typeof authState) => unknown) => selector(authState),
+vi.mock('@/stores/authStore', () => {
+  const useAuthStore = (selector: (s: typeof authState) => unknown) => selector(authState)
+  useAuthStore.getState = () => authState
+  return { useAuthStore }
+})
+
+vi.mock('@/services/authService', () => ({
+  authService: {
+    logout: vi.fn().mockResolvedValue(undefined),
+  },
 }))
 
 vi.mock('@/components/notifications/NotificationBell', () => ({
   NotificationBell: () => <div data-testid="notification-bell" />,
+}))
+
+vi.mock('@/components/layout/OfflineBanner', () => ({
+  OfflineBanner: () => null,
+  default: () => null,
 }))
 
 const adminUser = {

@@ -6,6 +6,8 @@
   "search": "Pesquisar",
   "actions": "Ações",
   "logout": "Terminar sessão",
+  "language": "Língua",
+  "openMenu": "Abrir o menu",
   "profile": "Perfil",
   "notifications": "Notificações",
   "notificationPanel": {
@@ -20,6 +22,7 @@
   },
   "nav": {
     "dashboard": "Painel",
+    "accueil": "Receção",
     "usagers": "Utentes",
     "dossiers": "Processos",
     "rendezvous": "Marcações",
@@ -28,5 +31,9 @@
     "reporting": "Relatórios",
     "regional": "Rede",
     "administration": "Administração"
+  },
+  "offline": {
+    "title": "Offline",
+    "description": "Volte a ligar-se para carregar os dados."
   }
 }

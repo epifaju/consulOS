@@ -1,0 +1,40 @@
+{
+  "title": "AI assistance",
+  "disclaimer": {
+    "assistiveOnly": "Writing assistance only; no automatic decision."
+  },
+  "status": {
+    "label": "AI status",
+    "enabled": "Enabled",
+    "disabled": "Disabled",
+    "provider": "Provider: {{provider}}",
+    "unavailable": "AI assistance unavailable (flag off or not deployed)."
+  },
+  "actions": {
+    "summary": "Summarize the file",
+    "commentSuggestion": "Suggest a comment",
+    "draftHelp": "Writing help",
+    "insert": "Insert",
+    "pending": "Generating…"
+  },
+  "fields": {
+    "intent": "Intent (optional)",
+    "intentPlaceholder": "E.g. request a missing document",
+    "draft": "Draft",
+    "draftPlaceholder": "Text to rephrase…",
+    "instruction": "Instruction (optional)",
+    "instructionPlaceholder": "E.g. more concise, professional tone"
+  },
+  "result": {
+    "empty": "No generated text yet.",
+    "inserted": "Suggestion inserted into comments."
+  },
+  "errors": {
+    "disabled": "AI assistance is disabled.",
+    "externalBlocked": "External AI call blocked (AI_EXTERNAL_BLOCKED).",
+    "decisionForbidden": "Decision request forbidden (AI_DECISION_FORBIDDEN).",
+    "providerError": "AI provider error.",
+    "generic": "AI assistance failed.",
+    "insertFailed": "Could not insert the comment."
+  }
+}

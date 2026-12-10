@@ -1,7 +1,9 @@
 package com.consulos.security;
 
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * Référence MVP des autorisations par rôle (alignée sur les @PreAuthorize des contrôleurs).
@@ -14,7 +16,7 @@ public final class MvpRoleAuthorizationReference {
 
     public static final Map<String, List<String>> ROLE_CAPABILITIES = Map.of(
             "ROLE_ADMIN", List.of(
-                    "usagers:read", "usagers:write", "usagers:delete", "usagers:rgpd-export",
+                    "usagers:read", "usagers:write", "usagers:delete", "usagers:rgpd-export", "usagers:rgpd-anonymise",
                     "dossiers:read", "dossiers:write", "dossiers:validate",
                     "documents:read", "documents:write",
                     "rendezvous:read", "rendezvous:write",
@@ -50,4 +52,11 @@ public final class MvpRoleAuthorizationReference {
                     "rendezvous:read", "rendezvous:write"
             )
     );
+
+    /** Union de toutes les permissions connues du référentiel MVP (validation édition matrice). */
+    public static Set<String> allKnownPermissions() {
+        Set<String> known = new LinkedHashSet<>();
+        ROLE_CAPABILITIES.values().forEach(known::addAll);
+        return Set.copyOf(known);
+    }
 }

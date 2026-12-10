@@ -6,6 +6,8 @@
   "search": "Search",
   "actions": "Actions",
   "logout": "Logout",
+  "language": "Language",
+  "openMenu": "Open menu",
   "profile": "Profile",
   "notifications": "Notifications",
   "notificationPanel": {
@@ -20,6 +22,7 @@
   },
   "nav": {
     "dashboard": "Dashboard",
+    "accueil": "Front desk",
     "usagers": "Users",
     "dossiers": "Cases",
     "rendezvous": "Appointments",
@@ -28,5 +31,9 @@
     "reporting": "Reporting",
     "regional": "Network",
     "administration": "Administration"
+  },
+  "offline": {
+    "title": "Offline",
+    "description": "Reconnect to load data."
   }
 }

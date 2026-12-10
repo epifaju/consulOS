@@ -31,7 +31,10 @@ describe('rbacMatrix', () => {
   })
 
   it('matches staff nav paths', () => {
-    expect(Object.keys(RBAC_NAV)).toHaveLength(9)
+    expect(Object.keys(RBAC_NAV)).toHaveLength(10)
     expect(RBAC_NAV['/administration']).toEqual(['ROLE_ADMIN'])
+    expect(RBAC_NAV['/accueil']).toEqual(
+      expect.arrayContaining(['ROLE_ACCUEIL', 'ROLE_AGENT', 'ROLE_SUPERVISEUR', 'ROLE_ADMIN']),
+    )
   })
 })

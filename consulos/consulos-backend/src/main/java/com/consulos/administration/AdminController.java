@@ -2,10 +2,12 @@ package com.consulos.administration;
 
 import com.consulos.administration.dto.OrganisationDTO;
 import com.consulos.administration.dto.RoleDTO;
+import com.consulos.administration.dto.RoleUpdateDTO;
 import com.consulos.administration.dto.UserAdminDTO;
 import com.consulos.administration.dto.UserCreateDTO;
 import com.consulos.administration.dto.UserCreateResponseDTO;
 import com.consulos.administration.dto.UserUpdateDTO;
+import com.consulos.administration.roles.AdminRoleUpdateService;
 import com.consulos.common.ApiResponse;
 import com.consulos.common.PageResponse;
 import jakarta.validation.Valid;
@@ -36,6 +38,7 @@ public class AdminController {
 
     private final AdminUserService adminUserService;
     private final AdminRoleService adminRoleService;
+    private final AdminRoleUpdateService adminRoleUpdateService;
     private final OrganisationService organisationService;
 
     @GetMapping("/users")
@@ -98,6 +101,12 @@ public class AdminController {
     @PreAuthorize("hasRole('ADMIN')")
     public ApiResponse<List<RoleDTO>> listRoles() {
         return ApiResponse.ok(adminRoleService.list());
+    }
+
+    @PutMapping("/roles/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ApiResponse<RoleDTO> updateRole(@PathVariable UUID id, @Valid @RequestBody RoleUpdateDTO dto) {
+        return ApiResponse.ok(adminRoleUpdateService.update(id, dto));
     }
 
     @GetMapping("/organisation")
