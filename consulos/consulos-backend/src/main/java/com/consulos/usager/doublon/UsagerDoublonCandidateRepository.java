@@ -66,7 +66,7 @@ public interface UsagerDoublonCandidateRepository extends JpaRepository<UsagerEn
               AND u.actif = true
               AND u.id <> :excludeId
               AND (
-                    (:dateNaissance IS NOT NULL AND u.dateNaissance = :dateNaissance)
+                    (:hasDate = true AND u.dateNaissance = :dateNaissance)
                  OR (:hasNationalite = true AND u.nationalite = :nationalite)
               )
             """)
@@ -74,6 +74,7 @@ public interface UsagerDoublonCandidateRepository extends JpaRepository<UsagerEn
             @Param("orgId") UUID orgId,
             @Param("dateNaissance") LocalDate dateNaissance,
             @Param("nationalite") String nationalite,
+            @Param("hasDate") boolean hasDate,
             @Param("hasNationalite") boolean hasNationalite,
             @Param("excludeId") UUID excludeId
     );

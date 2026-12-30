@@ -88,8 +88,9 @@ public class UsagerDoublonAvanceService {
             double threshold = properties.getFuzzyThreshold();
             List<UsagerEntity> fuzzyCandidates = candidateRepository.findFuzzyGuardCandidates(
                     organisationId,
-                    dateNaissance,
+                    hasDate ? dateNaissance : null,
                     hasNationalite ? nationalite.trim() : null,
+                    hasDate,
                     hasNationalite,
                     effectiveExcludeId
             );

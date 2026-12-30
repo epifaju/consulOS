@@ -64,7 +64,7 @@ class UsagerDoublonAvanceServiceTest {
                 .thenReturn(List.of(entity));
         when(candidateRepository.findByDateNaissanceAndNationalite(ORG_ID, BIRTH, "GNB", EXCLUDE_ID))
                 .thenReturn(List.of(entity));
-        when(candidateRepository.findFuzzyGuardCandidates(eq(ORG_ID), eq(BIRTH), eq("GNB"), eq(true), eq(EXCLUDE_ID)))
+        when(candidateRepository.findFuzzyGuardCandidates(eq(ORG_ID), eq(BIRTH), eq("GNB"), eq(true), eq(true), eq(EXCLUDE_ID)))
                 .thenReturn(List.of(entity));
         when(usagerMapper.toSummary(entity)).thenReturn(summary);
 
@@ -103,7 +103,7 @@ class UsagerDoublonAvanceServiceTest {
                 .thenReturn(List.of());
         when(candidateRepository.findByDateNaissanceAndNationalite(ORG_ID, BIRTH, "GNB", ZERO))
                 .thenReturn(List.of(entity));
-        when(candidateRepository.findFuzzyGuardCandidates(eq(ORG_ID), eq(BIRTH), eq("GNB"), eq(true), eq(ZERO)))
+        when(candidateRepository.findFuzzyGuardCandidates(eq(ORG_ID), eq(BIRTH), eq("GNB"), eq(true), eq(true), eq(ZERO)))
                 .thenReturn(List.of(entity));
         when(usagerMapper.toSummary(entity)).thenReturn(summary);
 
@@ -120,7 +120,7 @@ class UsagerDoublonAvanceServiceTest {
     void detecter_fuzzy_withDateGuard_aboveThreshold() {
         UsagerEntity entity = entity("Camarra", "Mamadou", "GNB-4", null);
         UsagerSummaryDTO summary = summary(entity.getId(), "Camarra", "Mamadou");
-        when(candidateRepository.findFuzzyGuardCandidates(eq(ORG_ID), eq(BIRTH), eq(null), eq(false), eq(ZERO)))
+        when(candidateRepository.findFuzzyGuardCandidates(eq(ORG_ID), eq(BIRTH), eq(null), eq(true), eq(false), eq(ZERO)))
                 .thenReturn(List.of(entity));
         when(usagerMapper.toSummary(entity)).thenReturn(summary);
 
@@ -138,7 +138,7 @@ class UsagerDoublonAvanceServiceTest {
     @Test
     void detecter_fuzzy_belowThreshold_returnsEmpty() {
         UsagerEntity entity = entity("Silva", "Joao", "GNB-5", null);
-        when(candidateRepository.findFuzzyGuardCandidates(eq(ORG_ID), eq(BIRTH), eq(null), eq(false), eq(ZERO)))
+        when(candidateRepository.findFuzzyGuardCandidates(eq(ORG_ID), eq(BIRTH), eq(null), eq(true), eq(false), eq(ZERO)))
                 .thenReturn(List.of(entity));
 
         List<DoublonGroupDTO> groups = service.detecter(
@@ -157,7 +157,7 @@ class UsagerDoublonAvanceServiceTest {
                 .thenReturn(List.of(entity));
         when(candidateRepository.findByDateNaissanceAndNationalite(ORG_ID, BIRTH, "GNB", ZERO))
                 .thenReturn(List.of(entity));
-        when(candidateRepository.findFuzzyGuardCandidates(any(), any(), any(), anyBoolean(), any()))
+        when(candidateRepository.findFuzzyGuardCandidates(any(), any(), any(), anyBoolean(), anyBoolean(), any()))
                 .thenReturn(List.of(entity));
         when(usagerMapper.toSummary(entity)).thenReturn(summary);
 
@@ -168,6 +168,24 @@ class UsagerDoublonAvanceServiceTest {
         assertThat(groups.getFirst().motif()).isEqualTo("EXACT_NOM_DATE_NATIONALITE");
         long similairesCount = groups.stream().mapToLong(g -> g.similaires().size()).sum();
         assertThat(similairesCount).isEqualTo(1);
+    }
+
+    @Test
+    void detecter_fuzzy_withNationaliteGuard_nullDate_passesHasDateFalse() {
+        UsagerEntity entity = entity("Camarra", "Mamadou", "GNB-7", null);
+        UsagerSummaryDTO summary = summary(entity.getId(), "Camarra", "Mamadou");
+        when(candidateRepository.findFuzzyGuardCandidates(eq(ORG_ID), eq(null), eq("GNB"), eq(false), eq(true), eq(ZERO)))
+                .thenReturn(List.of(entity));
+        when(usagerMapper.toSummary(entity)).thenReturn(summary);
+
+        List<DoublonGroupDTO> groups = service.detecter(
+                "Camara", "Mamadou", null, "GNB", null, ORG_ID, null);
+
+        assertThat(groups).hasSize(1);
+        assertThat(groups.getFirst().motif()).isEqualTo("FUZZY");
+        assertThat(groups.getFirst().similaires()).containsExactly(summary);
+        verify(candidateRepository).findFuzzyGuardCandidates(ORG_ID, null, "GNB", false, true, ZERO);
+        verify(candidateRepository, never()).findExactNomDateNationalite(any(), any(), any(), any(), any());
     }
 
     private static UsagerEntity entity(String nom, String prenom, String numero, String numeroDocument) {
